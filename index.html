@@ -3,29 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruben Changaut - Développeur de Jeux Vidéo</title>
+    <title>Ruben Changaut - Game & Web Developer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         /* ===================================
-           VARIABLES DE PERSONNALISATION
+           VARIABLES & RESET
            =================================== */
         :root {
-            --primary-color: #00d4ff; /* Cyan pour les accents */
-            --secondary-color: #ff00ff; /* Magenta pour les accents secondaires */
-            --bg-color: #0a0a0f;
-            --surface-color: #1a1a2e;
-            --text-color: #e0e0e0;
-            --heading-color: #ffffff;
-            --font-family: 'Poppins', sans-serif;
+            --primary: #00f3ff; /* Cyan néon */
+            --secondary: #bc13fe; /* Magenta néon */
+            --bg-deep: #050508;
+            --bg-surface: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(10, 10, 20, 0.7);
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+            --glow: 0 0 20px rgba(0, 243, 255, 0.3);
         }
 
-        /* ===================================
-           STYLES GLOBAUX
-           =================================== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            cursor: none; /* On cache le curseur par défaut pour utiliser le custom */
         }
 
         html {
@@ -33,681 +35,1249 @@
         }
 
         body {
-            font-family: var(--font-family);
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
+            font-family: var(--font-body);
+            background-color: var(--bg-deep);
+            color: var(--text-main);
             overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        h1, h2, h3 {
-            color: var(--heading-color);
-            line-height: 1.2;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        h2::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            margin: 0.5rem auto 0;
-            border-radius: 2px;
-        }
-
-        section {
-            padding: 6rem 0;
+            line-height: 1.6;
         }
 
         /* ===================================
-           BARRE DE NAVIGATION
+           CUSTOM CURSOR
            =================================== */
-        header {
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+        }
+
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--primary);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        body:hover .cursor-outline.hovered {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 243, 255, 0.1);
+            border-color: transparent;
+        }
+
+        /* ===================================
+           BACKGROUND CANVAS ANIMATION
+           =================================== */
+        #bg-canvas {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(26, 26, 46, 0.85);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            transition: background 0.3s ease;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary-color);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--primary-color);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after, .nav-links a.active::after {
-            width: 100%;
+            height: 100%;
+            z-index: -1;
         }
 
         /* ===================================
-           SECTION ACCUEIL (HERO)
+           SCROLL REVEAL ANIMATIONS
+           =================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+            .reveal.active {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+            .reveal-left.active, .reveal-right.active {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+        /* ===================================
+           NAVIGATION
+           =================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: padding 0.3s ease, background 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+            header.scrolled {
+                padding: 1rem 2rem;
+                background: rgba(5, 5, 8, 0.9);
+                border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+            .logo span {
+                color: var(--primary);
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+            .nav-links a {
+                color: var(--text-main);
+                text-decoration: none;
+                font-weight: 500;
+                font-size: 0.9rem;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                position: relative;
+                transition: color 0.3s;
+            }
+
+                .nav-links a::after {
+                    content: '';
+                    position: absolute;
+                    width: 0;
+                    height: 2px;
+                    bottom: -5px;
+                    left: 0;
+                    background: linear-gradient(90deg, var(--primary), var(--secondary));
+                    transition: width 0.3s ease;
+                }
+
+                .nav-links a:hover {
+                    color: var(--primary);
+                    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+                }
+
+                    .nav-links a:hover::after, .nav-links a.active::after {
+                        width: 100%;
+                    }
+
+        /* ===================================
+           HERO SECTION
            =================================== */
         #home {
-            min-height: 100vh;
+            height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: linear-gradient(135deg, var(--bg-color) 0%, var(--surface-color) 100%);
             position: relative;
-            overflow: hidden;
+            padding-top: 60px;
         }
 
-        .hero-content h1 {
-            font-size: 3.5rem;
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            line-height: 1.1;
             margin-bottom: 1rem;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
+            background-size: 200% auto;
+            animation: gradientMove 5s linear infinite;
         }
 
-        .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            min-height: 1.6em;
         }
 
         .cta-button {
             display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            color: var(--bg-color);
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--primary);
             text-decoration: none;
             font-weight: bold;
-            border-radius: 50px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: var(--font-display);
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 1;
         }
 
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+            .cta-button::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: var(--primary);
+                z-index: -1;
+                transition: left 0.3s ease;
+            }
+
+            .cta-button:hover {
+                color: #000;
+                box-shadow: 0 0 30px var(--primary);
+            }
+
+                .cta-button:hover::before {
+                    left: 0;
+                }
+
+        /* ===================================
+           SECTIONS GENERAL
+           =================================== */
+        section {
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            text-align: center; /* Force le texte au centre */
+            margin-bottom: 4rem;
+            margin-left: 0;
+            margin-right: 0;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: block; /* Prend toute la largeur */
+            width: 100%;
+            transform: none;
+            left: 0;
+        }
+
+            .section-title::before {
+                content: attr(data-text);
+                position: absolute;
+                top: 0;
+                left: 0; /* Aligne parfaitement sur le parent */
+                width: 100%; /* Prend la largeur du parent */
+                text-align: center; /* S'aligne sur le texte du parent */
+                color: white;
+                background: var(--bg-deep);
+                overflow: hidden;
+                clip: rect(30px, 9999px, 10px, 0);
+                animation: glitch 3s infinite linear alternate-reverse;
+            }
+
+        @keyframes glitch {
+            0% {
+                clip: rect(30px, 9999px, 10px, 0);
+            }
+
+            5% {
+                clip: rect(70px, 9999px, 90px, 0);
+            }
+
+            10% {
+                clip: rect(20px, 9999px, 60px, 0);
+            }
+
+            15% {
+                clip: rect(10px, 9999px, 80px, 0);
+            }
+
+            100% {
+                clip: rect(0, 9999px, 0, 0);
+            }
         }
 
         /* ===================================
-           SECTION À PROPOS
+           ABOUT SECTION
            =================================== */
-        #about .about-content {
+        .about-wrapper {
             display: grid;
             grid-template-columns: 1fr 2fr;
-            gap: 3rem;
+            gap: 4rem;
             align-items: center;
         }
 
+        .about-img-container {
+            position: relative;
+        }
+
         .about-img {
-            max-width: 250px;
+            width: 100%;
+            max-width: 350px;
             border-radius: 10px;
-            border: 3px solid var(--primary-color);
-            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+            border: 1px solid #333;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-img-container:hover .about-img {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+
+        .about-img-bg {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 100%;
+            max-width: 350px;
+            height: 100%;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            z-index: 1;
+            transition: transform 0.5s ease;
+        }
+
+        .about-img-container:hover .about-img-bg {
+            transform: translate(10px, 10px);
+        }
+
+        .about-text h3 {
+            font-family: var(--font-display);
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
         }
 
         /* ===================================
-           SECTION PARTENARIATS
+           PARTNERSHIP SECTION
            =================================== */
-        .partnership-content {
-            background-color: var(--surface-color);
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 2rem;
+        .partnership-card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
             text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
         }
-        .partnership-content:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.15);
+
+            .partnership-card:hover {
+                transform: translateY(-10px);
+                border-color: var(--primary);
+            }
+
+            .partnership-card::after {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(188, 19, 254, 0.1) 0%, transparent 70%);
+                animation: rotate 10s linear infinite;
+            }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
         }
-        .partnership-content h3 {
-            font-size: 1.8rem;
-            color: var(--primary-color);
+
+        .partnership-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .partnership-card h3 {
+            font-family: var(--font-display);
+            color: #fff;
+            font-size: 2rem;
             margin-bottom: 1rem;
         }
-        .partnership-content p {
-            margin-bottom: 1.5rem;
-        }
-        .partnership-link {
-            display: inline-block;
-            padding: 10px 25px;
-            background-color: transparent;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: bold;
-            border: 2px solid var(--primary-color);
-            border-radius: 50px;
-            transition: all 0.3s ease;
-        }
-        .partnership-link:hover {
-            background-color: var(--primary-color);
-            color: var(--bg-color);
-        }
 
         /* ===================================
-           SECTION PROJETS
+           PROJECTS & VIDEO CARDS (Grid)
            =================================== */
-        .projects-grid {
+        .grid-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
+            gap: 2.5rem;
         }
 
-        .project-card {
-            background-color: var(--surface-color);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 1px solid #333;
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
             padding: 2rem;
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.2);
-        }
-        
-        .project-info h3 {
-            margin-bottom: 1rem;
-        }
+            .card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(90deg, var(--primary), var(--secondary));
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.4s ease;
+            }
 
-        .project-tech {
+            .card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+                border-color: rgba(255, 255, 255, 0.2);
+            }
+
+                .card:hover::before {
+                    transform: scaleX(1);
+                }
+
+            .card h3 {
+                font-family: var(--font-display);
+                color: #fff;
+                margin-bottom: 1rem;
+                font-size: 1.4rem;
+            }
+
+            .card p {
+                color: var(--text-muted);
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+        .tech-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin-top: 1rem;
+            margin-top: auto;
+            margin-bottom: 1.5rem;
         }
 
-        .tech-tag {
-            background-color: rgba(0, 212, 255, 0.1);
-            color: var(--primary-color);
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
+        .tag {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
             font-size: 0.8rem;
-            border: 1px solid var(--primary-color);
+            font-weight: 600;
         }
 
-        .project-links {
-            margin-top: 1.5rem;
-            display: flex;
-            gap: 1rem;
-        }
-
-        .project-links a {
-            color: var(--text-color);
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
-        }
-        .project-links a:hover {
-            color: var(--primary-color);
-        }
-
-        /* ===================================
-           SECTION GAMEPLAY VIDÉOS
-           =================================== */
-        .videos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .video-card {
-            background-color: var(--surface-color);
-            border-radius: 10px;
-            padding: 1.5rem;
-            border: 1px solid #333;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .video-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.15);
-        }
-
-        .video-card h3 {
-            margin-bottom: 1rem;
-            color: var(--primary-color);
-            text-align: center;
-        }
-
+        /* Specific Video Card Style */
         .video-wrapper {
             position: relative;
-            padding-top: 56.25%; /* Ratio 16:9 */
+            padding-bottom: 56.25%;
             height: 0;
+            border-radius: 10px;
             overflow: hidden;
-            border-radius: 8px;
-            border: 2px solid #333;
+            margin-bottom: 1rem;
+            border: 1px solid #333;
         }
 
-        .video-wrapper iframe {
+            .video-wrapper iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                transition: opacity 0.3s;
+            }
+
+        /* ===================================
+           ILLUSTRATIONS (GALLERY)
+           =================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 3/4; /* Portrait orientation usually better for characters */
+            cursor: pointer;
+            group:;
+        }
+
+            .gallery-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                display: block;
+            }
+
+        .gallery-overlay {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border: none;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            opacity: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+            transition: opacity 0.4s ease;
         }
 
-        .video-description {
-            margin-top: 1rem;
-            font-size: 0.9rem;
+        .gallery-item:hover img {
+            transform: scale(1.1);
         }
 
-        .video-description ul {
-            list-style: none;
-            padding-left: 0;
-            margin-top: 0.5rem;
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
         }
 
-        .video-description li {
-            background-color: rgba(0, 212, 255, 0.05);
-            padding: 0.4rem;
-            margin-bottom: 0.4rem;
-            border-radius: 5px;
-            border-left: 2px solid var(--primary-color);
+        .gallery-info h4 {
+            color: var(--primary);
+            font-family: var(--font-display);
+            transform: translateY(20px);
+            transition: transform 0.4s ease 0.1s;
         }
 
-        /* ===================================
-           SECTION ILLUSTRATIONS
-           =================================== */
-        .illustrations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .illustration-card {
-            background-color: var(--surface-color);
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #333;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-
-        .illustration-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.2);
-        }
-
-        .illustration-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .gallery-item:hover .gallery-info h4 {
+            transform: translateY(0);
         }
 
         /* ===================================
-           SECTION COMPÉTENCES
+           SKILLS
            =================================== */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
         }
 
-        .skill-category h3 {
-            margin-bottom: 1rem;
-            color: var(--primary-color);
-        }
-
-        .skill-category ul {
-            list-style: none;
-        }
-
-        .skill-category li {
-            background-color: var(--surface-color);
-            padding: 0.8rem;
-            margin-bottom: 0.5rem;
-            border-radius: 5px;
-            border-left: 3px solid var(--primary-color);
-        }
-
-        /* ===================================
-           SECTION CONTACT
-           =================================== */
-        #contact {
+        .skill-group {
             text-align: center;
-            background-color: var(--surface-color);
         }
 
-        .contact-links {
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            transition: text-shadow 0.3s;
+        }
+
+        .skill-group:hover .skill-icon {
+            text-shadow: 0 0 20px var(--secondary);
+            color: #fff;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+            .skill-list li {
+                margin-bottom: 0.8rem;
+                position: relative;
+                padding-left: 20px;
+                color: var(--text-muted);
+            }
+
+                .skill-list li::before {
+                    content: '►';
+                    position: absolute;
+                    left: 0;
+                    font-size: 0.7rem;
+                    color: var(--primary);
+                }
+
+        /* ===================================
+           CONTACT
+           =================================== */
+        .social-links {
             display: flex;
             justify-content: center;
             gap: 2rem;
             margin-top: 2rem;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+            .social-btn:hover {
+                border-color: var(--primary);
+                color: var(--primary);
+                box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+                transform: translateY(-5px);
+            }
+
+        /* ===================================
+           LIGHTBOX
+           =================================== */
+        #lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+            #lightbox.active {
+                display: flex;
+                opacity: 1;
+            }
+
+            #lightbox img {
+                max-width: 90%;
+                max-height: 90vh;
+                border-radius: 5px;
+                box-shadow: 0 0 50px rgba(0, 243, 255, 0.2);
+                transform: scale(0.9);
+                transition: transform 0.3s ease;
+            }
+
+            #lightbox.active img {
+                transform: scale(1);
+            }
+
+        #lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #fff;
             font-size: 2rem;
-        }
-
-        .contact-links a {
-            color: var(--text-color);
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-
-        .contact-links a:hover {
-            color: var(--primary-color);
-            transform: scale(1.1);
+            cursor: pointer; /* Override global cursor none for this */
         }
 
         /* ===================================
-           RESPONSIVE DESIGN
+           RESPONSIVE
            =================================== */
         @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
             .nav-links {
                 gap: 1rem;
-                font-size: 0.9rem;
+                margin-top: 1rem;
+                font-size: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
             }
-            .hero-content h1 {
+
+            .hero-title {
                 font-size: 2.5rem;
             }
-            #about .about-content {
+
+            .about-wrapper {
                 grid-template-columns: 1fr;
                 text-align: center;
             }
-            h2 {
-                font-size: 2rem;
+
+            .about-img-bg {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .about-img-container:hover .about-img-bg {
+                transform: translateX(-50%) translate(10px, 10px);
+            }
+
+            .about-img {
+                margin: 0 auto;
+            }
+            /* Disable custom cursor on touch devices */
+            .cursor-dot, .cursor-outline {
+                display: none;
+            }
+
+            * {
+                cursor: auto;
             }
         }
-
     </style>
 </head>
 <body>
 
-    <header>
-        <nav class="container">
-            <a href="#home" class="logo">Ruben Changaut</a>
-            <ul class="nav-links">
-                <li><a href="#home">Accueil</a></li>
-                <li><a href="#about">À Propos</a></li>
-                <li><a href="#partnerships">Partenariats</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#gameplay-videos">Gameplay</a></li>
-                <li><a href="#illustrations">Illustrations</a></li>
-                <li><a href="#skills">Compétences</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <!-- ANIMATED BACKGROUND -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <i class="fas fa-times" id="lightbox-close"></i>
+        <img src="" alt="Full size illustration">
+    </div>
+
+    <header id="navbar">
+        <a href="#home" class="logo">Ruben <span>Changaut</span></a>
+        <ul class="nav-links">
+            <li><a href="#home" class="hover-trigger">Accueil</a></li>
+            <li><a href="#about" class="hover-trigger">À Propos</a></li>
+            <li><a href="#partnerships" class="hover-trigger">Partenariats</a></li>
+            <li><a href="#projects" class="hover-trigger">Projets</a></li>
+            <li><a href="#gameplay-videos" class="hover-trigger">Gameplay</a></li>
+            <li><a href="#illustrations" class="hover-trigger">Illustrations</a></li>
+            <li><a href="#skills" class="hover-trigger">Compétences</a></li>
+            <li><a href="#contact" class="hover-trigger">Contact</a></li>
+        </ul>
     </header>
 
     <main>
-        <!-- SECTION ACCUEIL -->
+        <!-- HERO SECTION -->
         <section id="home">
             <div class="hero-content">
-                <h1>Ruben Changaut</h1>
-                <p>Développeur de Jeux Vidéo & Illustrateur</p>
-                <a href="#projects" class="cta-button">Découvrir mes projets</a>
+                <h1 class="hero-title reveal">
+                    <span class="gradient-text">Ruben Changaut</span>
+                </h1>
+                <div class="hero-subtitle reveal" id="typing-text"></div>
+                <a href="#projects" class="cta-button hover-trigger reveal">DÉCOUVRIR MES TRAVAUX</a>
             </div>
         </section>
 
-        <!-- SECTION À PROPOS -->
-        <section id="about" class="container">
-            <h2>À Propos de Moi</h2>
-            <div class="about-content">
-                <!-- MODIFICATION : Le lien pointe maintenant vers ton fichier local -->
-                <img src="profile.jpg" alt="Photo de Ruben Changaut, une scène artistique en noir et blanc avec des échecs" class="about-img">
-                <div>
-                    <p>
-                        Bonjour ! Je suis Ruben Changaut, un développeur de jeux vidéo passionné par la création d'expériences interactives et immersives. Mon parcours, du Gabon au Sénégal en passant par la Tunisie, m'a offert une perspective riche et diverse que j'aime intégrer dans mes créations.
-                    </p>
-                    <p>
-                        Spécialisé dans l'écosystème Unity avec C#, j'aime aussi utiliser des outils comme Blender et Krita pour donner vie à mes idées, de la modélisation 3D à la finalisation graphique. Actuellement en incubation chez GameHub Sénégal et en stage chez Kayfo Game Studio, je cherche constamment à repousser mes limites et à collaborer sur des projets innovants.
-                    </p>
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title reveal" data-text="À PROPOS">À PROPOS</div>
+                <div class="about-wrapper">
+                    <div class="about-img-container reveal-left">
+                        <div class="about-img-bg"></div>
+                        <!-- Fallback image logic: if local fails, shows a stylized placeholder -->
+                        <img src="profile.jpg"
+                             alt="Ruben Changaut"
+                             class="about-img hover-trigger"
+                             onerror="this.src='https://picsum.photos/seed/ruben/400/400.jpg?grayscale'">
+                    </div>
+                    <div class="about-text reveal-right">
+                        <!-- MODIFICATION ICI : Ajout de "Développeur Web" -->
+                        <h3>Développeur de Jeux Vidéo, Web & Illustrateur</h3>
+                        <p>
+                            Bonjour ! Je suis Ruben Changaut, un développeur de jeux vidéo et web passionné par la création d'expériences interactives et immersives. Mon parcours, du Gabon au Sénégal en passant par la Tunisie, m'a offert une perspective riche et diverse que j'aime intégrer dans mes créations.
+                        </p>
+                        <p>
+                            Spécialisé dans l'écosystème Unity avec C#, je maîtrise également les technologies du web pour créer des sites vitrines performants. J'aime aussi utiliser des outils comme Blender et Krita pour donner vie à mes idées, de la modélisation 3D à la finalisation graphique. Actuellement en incubation chez GameHub Sénégal et en stage chez Kayfo Game Studio, je cherche constamment à repousser mes limites.
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION PARTENARIATS -->
-        <section id="partnerships" class="container">
-            <h2>Engagement & Partenariats</h2>
-            <div class="partnership-content">
-                <h3>Partenaire Fondateur - Gümba Yana</h3>
-                <p>
-                    En tant que partenaire fondateur du studio de jeux vidéo sénégalais <strong>Gümba Yana</strong>, je suis activement impliqué dans la croissance de la scène du jeu vidéo locale. Cette expérience unique me permet de contribuer à des projets ambitieux tout en partageant ma vision et mes compétences techniques avec une équipe passionnée.
-                </p>
-                <a href="https://gumbayana.com/" target="_blank" class="partnership-link">Visiter le site de Gümba Yana</a>
+        <!-- PARTNERSHIPS -->
+        <section id="partnerships">
+            <div class="container">
+                <div class="section-title reveal" data-text="PARTENARIATS">PARTENARIATS</div>
+                <div class="partnership-card reveal">
+                    <div class="partnership-content">
+                        <h3>Partenaire Fondateur - Gümba Yana</h3>
+                        <p style="color: #ccc; margin-bottom: 2rem;">
+                            En tant que partenaire fondateur du studio de jeux vidéo sénégalais <strong>Gümba Yana</strong>, je suis activement impliqué dans la croissance de la scène du jeu vidéo locale. Cette expérience unique me permet de contribuer à des projets ambitieux tout en partageant ma vision et mes compétences techniques.
+                        </p>
+                        <a href="https://gumbayana.com/" target="_blank" class="cta-button hover-trigger">VISITER LE SITE</a>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- SECTION PROJETS -->
-        <section id="projects" class="container">
-            <h2>Mes Projets</h2>
-            <div class="projects-grid">
-                <!-- PROJET 1 : PROTOTYPE SONATEL -->
-                <div class="project-card">
-                    <div class="project-info">
-                        <h3>Prototype de Mécanique pour Sonatel</h3>
-                        <p>Développement d'un prototype de jeu et de ses mécaniques centrales dans le cadre d'un projet pour Sonatel. Ce projet m'a permis de me concentrer sur la création d'un gameplay innovant et responsive.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Unity</span>
-                            <span class="tech-tag">C#</span>
-                            <span class="tech-tag">Visual Studio</span>
+        <!-- PROJECTS -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-title reveal" data-text="PROJETS">PROJETS</div>
+                <div class="grid-container">
+                    <!-- PROJECT 1 -->
+                    <div class="card reveal hover-trigger">
+                        <div>
+                            <h3>Prototype Sonatel</h3>
+                            <p>Développement d'un prototype de jeu et de ses mécaniques centrales dans le cadre d'un projet pour Sonatel. Ce projet m'a permis de me concentrer sur la création d'un gameplay innovant et responsive.</p>
                         </div>
-                        <div class="project-links">
-                            <a href="[LIEN_VERS_LA_VIDEO]" title="Vidéo de présentation"><i class="fab fa-youtube"></i></a>
+                        <div>
+                            <div class="tech-tags">
+                                <span class="tag">Unity</span>
+                                <span class="tag">C#</span>
+                                <span class="tag">VS</span>
+                            </div>
+                            <div style="text-align: right;">
+                                <a href="[LIEN_VERS_LA_VIDEO]" style="color: var(--primary); font-size: 1.5rem;"><i class="fab fa-youtube"></i></a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTION GAMEPLAY VIDÉOS -->
-        <section id="gameplay-videos" class="container">
-            <h2>Mes Vidéos de Gameplay</h2>
-            <div class="videos-grid">
-                <!-- VIDÉO 1 : BEAT WAVE GAME -->
-                <div class="video-card">
-                    <h3>Beat Wave Game</h3>
-                    <div class="video-wrapper">
-                        <iframe src="https://player.vimeo.com/video/1119739866?h=4a1b1c1d2e&autoplay=0&loop=0&muted=0" title="Beat Wave Game Gameplay" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <!-- GAMEPLAY VIDEOS -->
+        <section id="gameplay-videos">
+            <div class="container">
+                <div class="section-title reveal" data-text="GAMEPLAY">GAMEPLAY</div>
+                <div class="grid-container">
+                    <!-- Beat Wave -->
+                    <div class="card reveal hover-trigger">
+                        <h3>Beat Wave Game</h3>
+                        <div class="video-wrapper">
+                            <iframe src="https://player.vimeo.com/video/1119739866?h=4a1b1c1d2e&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p>Jeu de rythme mobile inspiré des jeux de style piano. 🎶</p>
                     </div>
-                    <div class="video-description">
-                        <p>Un jeu de rythme mobile inspiré des jeux de style piano, mettant en vedette une sélection de musiques d'animes énergiques. 🎶</p>
-                        <p>Tapez au rythme, suivez la musique, et relevez le défi !</p>
-                        <ul>
-                            <li>🎵 Une variété de musiques d'animes</li>
-                            <li>⚡ Un gameplay rapide et intuitif</li>
-                            <li>🎼 Une expérience de rythme immersive</li>
+
+                    <!-- Fusion Color -->
+                    <div class="card reveal hover-trigger">
+                        <h3>Fusion Color</h3>
+                        <div class="video-wrapper">
+                            <iframe src="https://player.vimeo.com/video/1132813447?h=9f8e7d6c5b&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p>Défi de puzzle coloré : fusionnez des bulles avant la fin du temps. 💥</p>
+                    </div>
+
+                    <!-- Bubble War -->
+                    <div class="card reveal hover-trigger">
+                        <h3>Bubble War</h3>
+                        <div class="video-wrapper">
+                            <iframe src="https://player.vimeo.com/video/1132814435?h=a1b2c3d4e5&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p>Contrôlez une catapulte pour empêcher l'eau de monter. 🌊</p>
+                    </div>
+
+                    <!-- Guide Du Mineur -->
+                    <div class="card reveal hover-trigger">
+                        <h3>Guide Du Mineur</h3>
+                        <div class="video-wrapper">
+                            <iframe src="https://player.vimeo.com/video/1132814852?h=c1d2e3f4g5&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p>Jeu éducatif rapide : associez chaque minerai à son utilisation. ⛏️</p>
+                    </div>
+
+                    <!-- Guerres Space Marine -->
+                    <div class="card reveal hover-trigger">
+                        <h3>Guerres Space Marine</h3>
+                        <div class="video-wrapper">
+                            <iframe src="https://player.vimeo.com/video/1132816747?h=d1e2f3g4h5&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <p>Shoot 'em up en 2,5D avec amélioration de vaisseau spatial. 🚀</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ILLUSTRATIONS -->
+        <section id="illustrations">
+            <div class="container">
+                <div class="section-title reveal" data-text="ART GALLERY">ILLUSTRATIONS</div>
+                <div class="gallery-grid">
+                    <!-- Art 1 -->
+                    <div class="gallery-item reveal hover-trigger" onclick="openLightbox('afro-samourai.jpg')">
+                        <img src="afro-samourai.jpg" alt="Afro Samouraï" onerror="this.src='https://picsum.photos/seed/afro/400/500.jpg'">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h4>Afro Samouraï</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Art 2 -->
+                    <div class="gallery-item reveal hover-trigger" onclick="openLightbox('aniotos-leopard.jpg')">
+                        <img src="aniotos-leopard.jpg" alt="Aniotos Homme Léopard" onerror="this.src='https://picsum.photos/seed/leopard/400/500.jpg'">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h4>Aniotos Léopard</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Art 3 -->
+                    <div class="gallery-item reveal hover-trigger" onclick="openLightbox('ifrite.jpg')">
+                        <img src="ifrite.jpg" alt="Ifrite" onerror="this.src='https://picsum.photos/seed/ifrite/400/500.jpg'">
+                        <div class="gallery-overlay">
+                            <div class="gallery-info">
+                                <h4>Ifrite</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-title reveal" data-text="SKILLS">COMPÉTENCES</div>
+                <div class="skills-container">
+                    <div class="skill-group reveal">
+                        <i class="fas fa-code skill-icon"></i>
+                        <h3>Dev</h3>
+                        <ul class="skill-list">
+                            <li>Unity (C#)</li>
+                            <li>HTML / CSS / JS</li>
+                            <li>Visual Studio</li>
+                            <li>Git / GitHub</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <i class="fas fa-paint-brush skill-icon"></i>
+                        <h3>Art 2D/3D</h3>
+                        <ul class="skill-list">
+                            <li>Blender (3D)</li>
+                            <li>Krita (2D)</li>
+                            <li>Photoshop</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <i class="fas fa-gamepad skill-icon"></i>
+                        <h3>Game Design</h3>
+                        <ul class="skill-list">
+                            <li>GDD</li>
+                            <li>Level Design</li>
+                            <li>Mécaniques</li>
                         </ul>
                     </div>
                 </div>
-
-                <!-- VIDÉO 2 : FUSION COLOR -->
-                <div class="video-card">
-                    <h3>Fusion Color</h3>
-                    <div class="video-wrapper">
-                        <iframe src="https://player.vimeo.com/video/1132813447?h=9f8e7d6c5b&autoplay=0&loop=0&muted=0" title="Fusion Color Gameplay" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-description">
-                        <p>Préparez-vous à un défi de puzzle coloré et trépidant ! Dans Fusion Color, votre objectif est simple : fusionnez des bulles de la même couleur avant que le temps ne s'écoule pour créer des fusions plus avancées.</p>
-                        <p>Mais attention ! Chaque niveau comporte des objectifs de fusion spécifiques (par exemple : "2 bulles roses fusionnées") que vous devez accomplir pour gagner des étoiles et débloquer le niveau suivant. 🕒💥</p>
-                    </div>
-                </div>
-
-                <!-- VIDÉO 3 : BUBBLE WAR -->
-                <div class="video-card">
-                    <h3>Bubble War</h3>
-                    <div class="video-wrapper">
-                        <iframe src="https://player.vimeo.com/video/1132814435?h=a1b2c3d4e5&autoplay=0&loop=0&muted=0" title="Bubble War Gameplay" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-description">
-                        <p>Dans ce jeu 2D, vous contrôlez une catapulte qui lance une pierre pour faire éclater des bulles flottantes.</p>
-                        <p>Si une bulle atteint l'eau, le niveau de l'eau monte, et s'il devient trop élevé, vous perdez.</p>
-                        <p>Votre objectif est de viser et de lancer la pierre stratégiquement pour empêcher l'eau de monter trop haut.</p>
-                    </div>
-                </div>
-
-                <!-- VIDÉO 4 : GUIDE DU MINEUR -->
-                <div class="video-card">
-                    <h3>Guide Du Mineur</h3>
-                    <div class="video-wrapper">
-                        <iframe src="https://player.vimeo.com/video/1132814852?h=c1d2e3f4g5&autoplay=0&loop=0&muted=0" title="Guide Du Mineur Gameplay" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-description">
-                        <p>Plongez au cœur de la terre avec "Guide Du Mineur" ! Dans ce jeu éducatif et rapide, votre mission est d'associer chaque minerai à son utilisation spécifique avant que le temps ne s'écoule.</p>
-                        <p>Faites preuve de connaissance et de rapidité pour réussir chaque niveau et devenir un véritable expert des ressources souterraines.</p>
-                        <p><strong>Projet réalisé pour la société SGNS.</strong></p>
-                    </div>
-                </div>
-
-                <!-- VIDÉO 5 : GUERRES SPACE MARINE -->
-                <div class="video-card">
-                    <h3>Guerres Space Marine</h3>
-                    <div class="video-wrapper">
-                        <iframe src="https://player.vimeo.com/video/1132816747?h=d1e2f3g4h5&autoplay=0&loop=0&muted=0" title="Guerres Space Marine Gameplay" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                    </div>
-                    <div class="video-description">
-                        <p>Guerres Space Marine est un shoot 'em up en 2,5D où vous prenez les commandes d'un avion de combat futuriste.</p>
-                        <p>Votre objectif : survivre à un maximum de vagues d'ennemis tout en améliorant votre vaisseau avec des capacités puissantes et variées.</p>
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- SECTION ILLUSTRATIONS -->
-        <section id="illustrations" class="container">
-            <h2>Mes Illustrations</h2>
-            <div class="illustrations-grid">
-                <!-- ILLUSTRATION 1 : AFRO SAMOURAI -->
-                <div class="illustration-card">
-                    <!-- MODIFICATION : Le lien pointe maintenant vers ton fichier local -->
-                    <img src="afro-samourai.jpg" alt="Illustration d'un Afro Samouraï par Ruben Changaut">
-                </div>
-
-                <!-- ILLUSTRATION 2 : ANIOTOS HOMME LEOPARD -->
-                <div class="illustration-card">
-                    <!-- MODIFICATION : Le lien pointe maintenant vers ton fichier local -->
-                    <img src="aniotos-leopard.jpg" alt="Illustration d'un homme léopard par Ruben Changaut">
-                </div>
-
-                <!-- ILLUSTRATION 3 : IFRITE -->
-                <div class="illustration-card">
-                    <!-- MODIFICATION : Le lien pointe maintenant vers ton fichier local -->
-                    <img src="ifrite.jpg" alt="Illustration d'un personnage 'Ifrite' par Ruben Changaut">
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION COMPÉTENCES -->
-        <section id="skills" class="container">
-            <h2>Mes Compétences</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3><i class="fas fa-code"></i> Moteurs & Langages</h3>
-                    <ul>
-                        <li>Unity (C#)</li>
-                        <li>Visual Studio (C#)</li>
-                        <li>Git / GitHub</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-palette"></i> Modélisation & 2D</h3>
-                    <ul>
-                        <li>Blender (Modélisation 3D)</li>
-                        <li>Krita (Illustration 2D)</li>
-                        <li>Photoshop / GIMP</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3><i class="fas fa-cogs"></i> Game Design & Autres</h3>
-                    <ul>
-                        <li>Game Design Document (GDD)</li>
-                        <li>Level Design</li>
-                        <li>Création de mécaniques</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION CONTACT -->
+        <!-- CONTACT -->
         <section id="contact">
-            <div class="container">
-                <h2>Restons en Contact</h2>
-                <p>Vous avez un projet en tête ou une question ? N'hésitez pas à me contacter !</p>
-                <div class="contact-links">
-                    <a href="mailto:rubenchangaut@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/ruben-changaut-a39a24338" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="[LIEN_VERS_TON_GITHUB]" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://rugaut.itch.io" title="Itch.io"><i class="fab fa-itch-io"></i></a>
+            <div class="container" style="text-align: center;">
+                <div class="section-title reveal" data-text="CONTACT">CONTACT</div>
+                <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">
+                    Vous avez un projet ambitieux ou simplement envie de discuter Game Dev ou Web ? N'hésitez pas à me contacter !
+                </p>
+                <div class="social-links reveal">
+                    <a href="mailto:rubenchangaut@gmail.com" class="social-btn hover-trigger" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://www.linkedin.com/in/ruben-changaut-a39a24338" class="social-btn hover-trigger" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="[LIEN_GITHUB]" class="social-btn hover-trigger" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://rugaut.itch.io" class="social-btn hover-trigger" title="Itch.io"><i class="fab fa-itch-io"></i></a>
                 </div>
             </div>
         </section>
     </main>
 
     <script>
-        // Script simple pour mettre à jour le lien actif dans la navigation
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-links a');
+        // ==========================================
+        // 1. TYPEWRITER EFFECT (HERO)
+        // ==========================================
+        // MODIFICATION ICI : Ajout de "Développeur Web" dans la boucle
+        const textToType = [
+            "Développeur de Jeux Vidéo",
+            "Développeur Web",
+            "Illustrateur Concept",
+            "Passionné de Tech"
+        ];
+        const typingElement = document.getElementById('typing-text');
+        let typeIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
 
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 200)) {
-                    current = section.getAttribute('id');
-                }
+        function typeWriter() {
+            const currentText = textToType[typeIndex];
+
+            if (isDeleting) {
+                typingElement.innerText = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.innerText = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                typeIndex = (typeIndex + 1) % textToType.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', typeWriter);
+
+        // ==========================================
+        // 2. CUSTOM CURSOR
+        // ==========================================
+        const cursorDot = document.querySelector('[data-cursor-dot]');
+        const cursorOutline = document.querySelector('[data-cursor-outline]');
+        const hoverTriggers = document.querySelectorAll('.hover-trigger');
+
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            // Dot follows instantly
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            // Outline follows with lag (animation in CSS)
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        // Add hover effect to interactive elements
+        hoverTriggers.forEach(trigger => {
+            trigger.addEventListener('mouseenter', () => {
+                cursorOutline.classList.add('hovered');
             });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').slice(1) === current) {
-                    link.classList.add('active');
-                }
+            trigger.addEventListener('mouseleave', () => {
+                cursorOutline.classList.remove('hovered');
             });
         });
-    </script>
 
+        // ==========================================
+        // 3. SCROLL REVEAL ANIMATION
+        // ==========================================
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ==========================================
+        // 4. LIGHTBOX FOR IMAGES
+        // ==========================================
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        const lightboxClose = document.getElementById('lightbox-close');
+
+        window.openLightbox = function (src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        // ==========================================
+        // 5. PARTICLE NETWORK ANIMATION (CANVAS)
+        // ==========================================
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let particles = [];
+
+        // Configuration
+        const particleCount = 60; // Nombre de particules
+        const connectionDistance = 150;
+        const mouseDistance = 200;
+
+        // Mouse position for interaction
+        let mouse = { x: null, y: null };
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5; // Vitesse lente
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.color = '#00f3ff'; // Cyan
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // Mouse interaction
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < mouseDistance) {
+                    const forceDirectionX = dx / distance;
+                    const forceDirectionY = dy / distance;
+                    const force = (mouseDistance - distance) / mouseDistance;
+                    const directionX = forceDirectionX * force * 1.5;
+                    const directionY = forceDirectionY * force * 1.5;
+
+                    this.x -= directionX;
+                    this.y -= directionY;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Draw connections
+                for (let j = i; j < particles.length; j++) {
+                    let dx = particles[i].x - particles[j].x;
+                    let dy = particles[i].y - particles[j].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < connectionDistance) {
+                        ctx.beginPath();
+                        let opacity = 1 - (distance / connectionDistance);
+                        ctx.strokeStyle = 'rgba(0, 243, 255,' + opacity * 0.2 + ')';
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        // Initialize
+        resizeCanvas();
+        animateParticles();
+
+    </script>
 </body>
 </html>
