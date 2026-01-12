@@ -302,7 +302,7 @@
         .section-title {
             font-family: var(--font-display);
             font-size: 2.5rem;
-            text-align: center; /* Force le texte au centre */
+            text-align: center;
             margin-bottom: 4rem;
             margin-left: 0;
             margin-right: 0;
@@ -310,7 +310,7 @@
             text-transform: uppercase;
             letter-spacing: 3px;
             position: relative;
-            display: block; /* Prend toute la largeur */
+            display: block;
             width: 100%;
             transform: none;
             left: 0;
@@ -320,9 +320,9 @@
                 content: attr(data-text);
                 position: absolute;
                 top: 0;
-                left: 0; /* Aligne parfaitement sur le parent */
-                width: 100%; /* Prend la largeur du parent */
-                text-align: center; /* S'aligne sur le texte du parent */
+                left: 0;
+                width: 100%;
+                text-align: center;
                 color: white;
                 background: var(--bg-deep);
                 overflow: hidden;
@@ -574,7 +574,7 @@
             position: relative;
             border-radius: 15px;
             overflow: hidden;
-            aspect-ratio: 3/4; /* Portrait orientation usually better for characters */
+            aspect-ratio: 3/4;
             cursor: pointer;
             group:;
         }
@@ -845,13 +845,16 @@
                              onerror="this.src='https://picsum.photos/seed/ruben/400/400.jpg?grayscale'">
                     </div>
                     <div class="about-text reveal-right">
-                        <!-- MODIFICATION ICI : Ajout de "Développeur Web" -->
                         <h3>Développeur de Jeux Vidéo, Web & Illustrateur</h3>
                         <p>
                             Bonjour ! Je suis Ruben Changaut, un développeur de jeux vidéo et web passionné par la création d'expériences interactives et immersives. Mon parcours, du Gabon au Sénégal en passant par la Tunisie, m'a offert une perspective riche et diverse que j'aime intégrer dans mes créations.
                         </p>
                         <p>
-                            Spécialisé dans l'écosystème Unity avec C#, je maîtrise également les technologies du web pour créer des sites vitrines performants. J'aime aussi utiliser des outils comme Blender et Krita pour donner vie à mes idées, de la modélisation 3D à la finalisation graphique. Après avoir été en incubation chez GameHub Sénégal et en stage chez Kayfo Game Studio, je cherche constamment à repousser mes limites.
+                            Spécialisé dans l'écosystème Unity avec C#, je maîtrise également les technologies du web pour créer des sites vitrines performants. J'aime aussi utiliser des outils comme Blender et Krita pour donner vie à mes idées, de la modélisation 3D à la finalisation graphique.
+                        </p>
+                        <!-- MODIFICATION DE LA PHRASE ICI -->
+                        <p>
+                            Après avoir été en incubation chez GameHub Sénégal et en stage chez Kayfo Game Studio, je cherche constamment à repousser mes limites.
                         </p>
                     </div>
                 </div>
@@ -1049,7 +1052,6 @@
         // ==========================================
         // 1. TYPEWRITER EFFECT (HERO)
         // ==========================================
-        // MODIFICATION ICI : Ajout de "Développeur Web" dans la boucle
         const textToType = [
             "Développeur de Jeux Vidéo",
             "Développeur Web",
@@ -1280,5 +1282,4 @@
 
     </script>
 </body>
-
 </html>
