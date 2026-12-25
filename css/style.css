@@ -125,6 +125,7 @@ p { text-wrap: pretty; max-width: 62ch; }
 .kayfo .intro { margin-bottom: 3rem; }
 .jeux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 4vw, 4rem); }
 .kayfo .jeu h3 { font-size: clamp(1.6rem, 2.8vw, 2.5rem); margin-top: 1.8rem; }
+.masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kayfo .technique h4 { color: var(--fort); font-size: 1.15rem; font-weight: 800; font-stretch: 118%; margin-bottom: .8rem; }
 
 /* Teranga Skills est un jeu mobile : ses écrans restent en hauteur */
@@ -188,6 +189,48 @@ p { text-wrap: pretty; max-width: 62ch; }
 #visionneuse::backdrop { background: rgb(5 3 2 / .92); }
 #visionneuse img { max-width: 94vw; max-height: 86vh; border-radius: 6px; }
 #visionneuse button { display: block; margin: 0 0 .5rem auto; background: var(--os); color: var(--nuit); border: 0; border-radius: 4px; padding: .4rem 1rem; font-weight: 700; }
+
+/* ---------- Animations (voir js/effets.js) ---------- */
+
+/* État d'attente, seulement quand le script est là pour le lever */
+.effets [data-effet="monte"], .effets [data-effet="ecran"], .effets [data-effet="tirage"] { opacity: 0; }
+.effets [data-effet="iris"] { clip-path: circle(6% at 50% 50%); }
+.effets [data-effet="titre"] .mot > span { transform: translateY(115%); }
+.mot { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .16em .06em .16em 0; margin: -.16em -.06em -.16em 0; }
+.mot > span { display: inline-block; transform-origin: 0 100%; }
+
+.effets .projet { position: relative; }
+.projet > .cadre { position: relative; }
+.ambiance { position: absolute; inset: 0; pointer-events: none; }
+.ambiance canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; max-height: 100%; }
+
+.ecrans button { transition: transform .35s ease-out; }
+.autres strong { transition: translate .35s cubic-bezier(.16, 1, .3, 1), color .2s; }
+.autres a:hover strong, .autres a:focus-visible strong { translate: .8rem 0; }
+.bouton { transition: background .2s, color .2s, translate .25s; }
+.bouton:hover { translate: 0 -3px; }
+
+/* Mouvements liés au défilement, là où le navigateur sait le faire seul */
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* Chaque jeu glisse par-dessus le précédent */
+        .effets .projet:not(.sankofa) { margin-top: -3rem; animation: arrondi linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+        @keyframes arrondi { from { border-radius: 4.5rem 4.5rem 0 0; } to { border-radius: 0; } }
+        .effets .projet:not(.race) { padding-bottom: calc(clamp(4rem, 9vw, 8rem) + 3rem); }
+
+        .effets .projet .video img { animation: glisse linear both; animation-timeline: view(); }
+        @keyframes glisse { from { scale: 1.14; translate: 0 -5%; } to { scale: 1.14; translate: 0 5%; } }
+
+        .effets .portrait { animation: portrait linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; transform-origin: 50% 100%; }
+        @keyframes portrait { from { scale: 1.16; } to { scale: 1; } }
+    }
+    @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+        .effets .ecrans button { animation: flotte linear both; animation-timeline: view(); }
+        .effets .ecrans button:nth-child(even) { animation-name: flotte-inverse; }
+        @keyframes flotte { from { translate: 0 28px; } to { translate: 0 -28px; } }
+        @keyframes flotte-inverse { from { translate: 0 -14px; } to { translate: 0 14px; } }
+    }
+}
 
 /* ---------- Petits écrans ---------- */
 
