@@ -1,0 +1,218 @@
+/* Couleurs : la station de SANKOFA (nuit, os, laiton) et l'orange du portrait.
+   Chaque jeu a ensuite sa propre couleur, prise dans ses images. */
+:root {
+    --nuit: #0b0705;
+    --os: #f3e6cc;
+    --os-doux: #c9b799;
+    --laiton: #e0a848;
+    --orange: #cb5a1c;
+    --marge: clamp(1.25rem, 5vw, 5rem);
+    --large: 1360px;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+    background: var(--nuit);
+    color: var(--os);
+    font: 400 1.0625rem/1.6 Archivo, system-ui, sans-serif;
+}
+
+img, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--laiton); outline-offset: 4px; }
+
+h1, h2, h3 { font-stretch: 118%; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+p { text-wrap: pretty; max-width: 62ch; }
+
+.cadre { width: 100%; max-width: calc(var(--large) + 2 * var(--marge)); margin-inline: auto; padding-inline: var(--marge); }
+
+.evitement { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--os); color: var(--nuit); padding: .6rem 1rem; }
+.evitement:focus { top: 1rem; }
+
+/* ---------- En-tête ---------- */
+
+.entete {
+    position: fixed; inset: 0 0 auto; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    padding: .9rem var(--marge);
+    background: rgb(11 7 5 / .94);
+}
+.nom { font-weight: 800; font-stretch: 112%; text-decoration: none; white-space: nowrap; }
+.menu { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); }
+.menu a { display: block; padding: .35rem 0; text-decoration: none; }
+.menu .langue { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.menu a:hover { color: var(--laiton); }
+.menu-bouton { display: none; background: none; border: 1px solid currentColor; border-radius: 4px; padding: .4rem .9rem; }
+
+/* ---------- Accueil ---------- */
+
+.accueil { position: relative; }
+.accueil.avec-3d { height: 210vh; }
+.accueil-fixe { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 34rem; overflow: hidden; }
+#scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; touch-action: pan-y; }
+.avec-3d #scene { opacity: 1; }
+.sans-3d #scene { display: none; }
+.sans-3d { height: auto !important; }
+.sans-3d .accueil-fixe { background: url(../images/sankofa-galerie.webp) center / cover; }
+.accueil-fixe::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgb(11 7 5 / .92), rgb(11 7 5 / .5) 34%, transparent 62%);
+}
+.accueil-texte { position: absolute; inset: auto 0 0; z-index: 1; padding-bottom: clamp(2rem, 6vh, 4rem); pointer-events: none; }
+.accueil-texte a { pointer-events: auto; }
+.accueil h1 { font-size: clamp(2.7rem, 8.4vw, 7.6rem); font-weight: 900; font-stretch: 125%; line-height: .92; letter-spacing: -0.035em; }
+.accueil-bas { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 1.4rem; }
+.accueil-bas p { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.45; max-width: 36ch; }
+
+.boutons { display: flex; flex-wrap: wrap; gap: .8rem; }
+.bouton {
+    display: inline-block; padding: .8rem 1.4rem; border-radius: 4px; border: 2px solid var(--fort, var(--os));
+    background: var(--fort, var(--os)); color: var(--sur-fort, var(--nuit));
+    font-weight: 700; text-decoration: none; transition: background .2s, color .2s;
+}
+.bouton:hover { background: transparent; color: var(--fort, var(--os)); }
+.bouton.second { background: transparent; color: var(--fort, var(--os)); }
+.bouton.second:hover { background: var(--fort, var(--os)); color: var(--sur-fort, var(--nuit)); }
+
+/* ---------- Projets ---------- */
+
+.projet { padding-block: clamp(4rem, 9vw, 8rem); background: var(--fond); color: var(--texte); scroll-margin-top: 3rem; }
+.projet h2, .projet h3 { color: var(--fort); }
+.projet h2 { font-size: clamp(2.4rem, 6vw, 5.2rem); }
+.projet .accroche { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
+
+.projet h2 small { display: block; margin-top: .5rem; font-size: .36em; letter-spacing: -0.01em; line-height: 1.15; }
+.fiche { font-weight: 600; }
+.technique h3 { font-size: 1.15rem; margin-bottom: .8rem; }
+.technique li { padding-block: .8rem; border-top: 1px solid color-mix(in srgb, var(--texte) 28%, transparent); max-width: 62ch; }
+
+.sankofa { --fond: var(--nuit); --texte: var(--os); --fort: var(--laiton); --sur-fort: var(--nuit); }
+.sella { --fond: #2b1547; --texte: #f4e9ff; --fort: #ffc44d; --sur-fort: #2b1547; }
+.splash { --fond: #0b479c; --texte: #ffffff; --fort: #ffe14a; --sur-fort: #0b2a5e; }
+.kayfo { --fond: #0b5a68; --texte: #f0fbfa; --fort: #ffd9a0; --sur-fort: #08343d; }
+.teranga { --fond: #432a6b; --texte: #fbf5ff; --fort: #ffbe3d; --sur-fort: #2c1a4a; }
+.race { --fond: #dfa53a; --texte: #24180a; --fort: #24180a; --sur-fort: #ffe9bd; }
+
+.video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; overflow: hidden; background: #000; }
+.video img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.video:hover img { transform: scale(1.025); }
+.video span {
+    position: absolute; left: 1rem; bottom: 1rem; padding: .6rem 1.1rem; border-radius: 4px;
+    background: var(--fort); color: var(--sur-fort); font-weight: 700;
+}
+.video span::before { content: ""; display: inline-block; margin-right: .6rem; border: .42em solid transparent; border-left: .7em solid currentColor; border-right: 0; vertical-align: -0.04em; }
+
+.captures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .8rem; margin-top: .8rem; }
+.captures button, .galerie button { padding: 0; border: 0; background: none; border-radius: 6px; overflow: hidden; width: 100%; }
+.captures img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s; }
+.captures button:hover img, .galerie button:hover img { transform: scale(1.04); }
+
+/* SANKOFA prend toute la largeur ; les autres se partagent l'image et le texte. */
+.sankofa .tete { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 4rem; align-items: end; margin-bottom: 2.5rem; }
+.sankofa h2 { font-size: clamp(3rem, 9vw, 8rem); font-stretch: 125%; }
+.sankofa .pied { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem 4rem; margin-top: 3rem; }
+.pile > * + * { margin-top: 1.4rem; }
+
+.duo { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 4vw, 4.5rem); align-items: start; }
+
+/* Les deux jeux faits chez Kayfo, côte à côte */
+.kayfo .intro { margin-bottom: 3rem; }
+.jeux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 4vw, 4rem); }
+.kayfo .jeu h3 { font-size: clamp(1.6rem, 2.8vw, 2.5rem); margin-top: 1.8rem; }
+.kayfo .technique h4 { color: var(--fort); font-size: 1.15rem; font-weight: 800; font-stretch: 118%; margin-bottom: .8rem; }
+
+/* Teranga Skills est un jeu mobile : ses écrans restent en hauteur */
+.teranga .pied { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
+.ecrans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.4rem); margin-top: 3rem; }
+.ecrans button { padding: 0; border: 0; background: none; border-radius: clamp(12px, 1.4vw, 20px); overflow: hidden; }
+.ecrans img { width: 100%; transition: transform .5s; }
+.ecrans button:hover img { transform: scale(1.03); }
+
+/* ---------- Autres jeux ---------- */
+
+.section { padding-block: clamp(4rem, 9vw, 7.5rem); scroll-margin-top: 3rem; }
+.section > .cadre > h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); margin-bottom: 2.2rem; }
+.autres li { border-top: 1px solid rgb(243 230 204 / .25); }
+.autres li:last-child { border-bottom: 1px solid rgb(243 230 204 / .25); }
+.autres li > * { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr 4rem; gap: .2rem 2rem; align-items: baseline; padding-block: 1.1rem; text-decoration: none; }
+.autres strong { font-size: 1.3rem; font-stretch: 112%; }
+.autres .desc { color: var(--os-doux); }
+.autres a:hover strong { color: var(--laiton); }
+.autres .lien { text-decoration: underline; text-underline-offset: .25em; }
+
+/* ---------- Profil ---------- */
+
+.profil { background: var(--orange); color: #170b04; scroll-margin-top: 3rem; overflow: hidden; }
+.profil .cadre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); align-items: stretch; }
+.portrait { align-self: end; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+    -webkit-mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(#0000, #000 10%);
+    mask: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(#0000, #000 10%);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+.profil .pile { align-self: center; padding-block: clamp(3.5rem, 8vw, 7rem); font-size: clamp(1.1rem, 1.5vw, 1.25rem); font-weight: 500; }
+.profil h2 { font-size: clamp(2rem, 4.4vw, 3.8rem); }
+
+/* ---------- Parcours ---------- */
+
+.parcours { background: var(--os); color: #1c120a; }
+.parcours-grille { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem clamp(2rem, 6vw, 6rem); }
+.parcours h3 { font-size: 1.15rem; line-height: 1.3; letter-spacing: 0; font-stretch: 106%; }
+.postes li { display: grid; grid-template-columns: 9.5rem 1fr; gap: .2rem 1.5rem; padding-block: 1.2rem; border-top: 1px solid rgb(28 18 10 / .25); }
+.postes time, .postes .date { color: #6b4f35; }
+.outils dt { font-weight: 800; margin-top: 1.4rem; }
+.outils dt:first-child { margin-top: 0; }
+.outils dd { margin: 0; }
+
+/* ---------- Illustrations ---------- */
+
+.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.galerie img { width: 100%; aspect-ratio: 3508 / 2480; object-fit: cover; transition: transform .5s; }
+.galerie figcaption { margin-top: .6rem; color: var(--os-doux); }
+
+/* ---------- Contact ---------- */
+
+.contact { background: #17100b; }
+.contact .mail { display: inline-block; font-size: clamp(1.3rem, 4.6vw, 4rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; text-decoration-thickness: .06em; text-underline-offset: .16em; overflow-wrap: anywhere; }
+.contact .mail:hover { color: var(--laiton); }
+.contact p { margin-bottom: 1.6rem; font-size: 1.15rem; }
+.reseaux { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 2.4rem; }
+.reseaux a { display: inline-block; padding-block: .4rem; text-underline-offset: .25em; }
+.reseaux a:hover { color: var(--laiton); }
+
+#visionneuse { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; max-height: 92vh; }
+#visionneuse::backdrop { background: rgb(5 3 2 / .92); }
+#visionneuse img { max-width: 94vw; max-height: 86vh; border-radius: 6px; }
+#visionneuse button { display: block; margin: 0 0 .5rem auto; background: var(--os); color: var(--nuit); border: 0; border-radius: 4px; padding: .4rem 1rem; font-weight: 700; }
+
+/* ---------- Petits écrans ---------- */
+
+@media (max-width: 900px) {
+    .sankofa .tete, .sankofa .pied, .teranga .pied, .duo, .jeux, .parcours-grille { grid-template-columns: minmax(0, 1fr); }
+    .autres li > * { grid-template-columns: 1fr auto; }
+    .autres .desc { grid-row: 2; grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+    .menu-bouton { display: block; }
+    .menu { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: .5rem var(--marge) 1.2rem; background: var(--nuit); }
+    .menu.ouvert { display: flex; }
+    .menu a { padding: .75rem 0; font-size: 1.15rem; }
+    .accueil.avec-3d { height: 170vh; }
+    .profil .cadre { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .profil .pile { order: -1; padding-bottom: 0; }
+    .galerie { grid-template-columns: 1fr; }
+    .captures { grid-template-columns: 1fr 1fr; }
+    .ecrans { grid-template-columns: repeat(5, 62%); overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(-1 * var(--marge)); padding-inline: var(--marge); scroll-padding-inline: var(--marge); padding-bottom: 1rem; }
+    .ecrans button { scroll-snap-align: start; }
+    .postes li { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}

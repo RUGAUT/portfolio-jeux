@@ -2,1293 +2,359 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruben Changaut - Game & Web Developer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        /* ===================================
-           VARIABLES & RESET
-           =================================== */
-        :root {
-            --primary: #00f3ff; /* Cyan néon */
-            --secondary: #bc13fe; /* Magenta néon */
-            --bg-deep: #050508;
-            --bg-surface: rgba(255, 255, 255, 0.03);
-            --bg-glass: rgba(10, 10, 20, 0.7);
-            --text-main: #e0e0e0;
-            --text-muted: #a0a0a0;
-            --font-display: 'Orbitron', sans-serif;
-            --font-body: 'Poppins', sans-serif;
-            --glow: 0 0 20px rgba(0, 243, 255, 0.3);
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ruben Changaut, développeur gameplay Unity et Unreal</title>
+    <meta name="description" content="Portfolio de Ruben Changaut, développeur gameplay Unity (C#) et Unreal (C++) à Dakar. SANKOFA, Jet Ski Unlimited, Shore Story, Sella, Splash League, Race Enemy.">
+    <meta name="theme-color" content="#0b0705">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ruben Changaut, développeur gameplay Unity et Unreal">
+    <meta property="og:description" content="SANKOFA, Sella, Splash League, Race Enemy : mes jeux, à voir et à essayer.">
+    <meta property="og:url" content="https://rugaut.github.io/portfolio-jeux/">
+    <meta property="og:image" content="https://rugaut.github.io/portfolio-jeux/images/partage.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="fr" href="https://rugaut.github.io/portfolio-jeux/">
+    <link rel="alternate" hreflang="en" href="https://rugaut.github.io/portfolio-jeux/en/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            cursor: none; /* On cache le curseur par défaut pour utiliser le custom */
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-body);
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* ===================================
-           CUSTOM CURSOR
-           =================================== */
-        .cursor-dot,
-        .cursor-outline {
-            position: fixed;
-            top: 0;
-            left: 0;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            z-index: 9999;
-            pointer-events: none;
-        }
-
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--primary);
-        }
-
-        .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--primary);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
-        }
-
-        body:hover .cursor-outline.hovered {
-            width: 60px;
-            height: 60px;
-            background-color: rgba(0, 243, 255, 0.1);
-            border-color: transparent;
-        }
-
-        /* ===================================
-           BACKGROUND CANVAS ANIMATION
-           =================================== */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        /* ===================================
-           SCROLL REVEAL ANIMATIONS
-           =================================== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-            .reveal.active {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-50px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(50px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-
-            .reveal-left.active, .reveal-right.active {
-                opacity: 1;
-                transform: translateX(0);
-            }
-
-        /* ===================================
-           NAVIGATION
-           =================================== */
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            transition: padding 0.3s ease, background 0.3s ease;
-            backdrop-filter: blur(5px);
-        }
-
-            header.scrolled {
-                padding: 1rem 2rem;
-                background: rgba(5, 5, 8, 0.9);
-                border-bottom: 1px solid rgba(0, 243, 255, 0.1);
-            }
-
-        .logo {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #fff;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-        }
-
-            .logo span {
-                color: var(--primary);
-            }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-            .nav-links a {
-                color: var(--text-main);
-                text-decoration: none;
-                font-weight: 500;
-                font-size: 0.9rem;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                position: relative;
-                transition: color 0.3s;
-            }
-
-                .nav-links a::after {
-                    content: '';
-                    position: absolute;
-                    width: 0;
-                    height: 2px;
-                    bottom: -5px;
-                    left: 0;
-                    background: linear-gradient(90deg, var(--primary), var(--secondary));
-                    transition: width 0.3s ease;
-                }
-
-                .nav-links a:hover {
-                    color: var(--primary);
-                    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
-                }
-
-                    .nav-links a:hover::after, .nav-links a.active::after {
-                        width: 100%;
-                    }
-
-        /* ===================================
-           HERO SECTION
-           =================================== */
-        #home {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-            padding-top: 60px;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-title {
-            font-family: var(--font-display);
-            font-size: 4rem;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            font-weight: 900;
-            text-transform: uppercase;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: gradientMove 5s linear infinite;
-        }
-
-        @keyframes gradientMove {
-            0% {
-                background-position: 0% 50%;
-            }
-
-            50% {
-                background-position: 100% 50%;
-            }
-
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        .hero-subtitle {
-            font-size: 1.5rem;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            min-height: 1.6em;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 15px 40px;
-            background: transparent;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: bold;
-            font-family: var(--font-display);
-            border: 2px solid var(--primary);
-            border-radius: 5px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            z-index: 1;
-        }
-
-            .cta-button::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: -100%;
-                width: 100%;
-                height: 100%;
-                background: var(--primary);
-                z-index: -1;
-                transition: left 0.3s ease;
-            }
-
-            .cta-button:hover {
-                color: #000;
-                box-shadow: 0 0 30px var(--primary);
-            }
-
-                .cta-button:hover::before {
-                    left: 0;
-                }
-
-        /* ===================================
-           SECTIONS GENERAL
-           =================================== */
-        section {
-            padding: 8rem 2rem;
-            position: relative;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-family: var(--font-display);
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 4rem;
-            margin-left: 0;
-            margin-right: 0;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            position: relative;
-            display: block;
-            width: 100%;
-            transform: none;
-            left: 0;
-        }
-
-            .section-title::before {
-                content: attr(data-text);
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                text-align: center;
-                color: white;
-                background: var(--bg-deep);
-                overflow: hidden;
-                clip: rect(30px, 9999px, 10px, 0);
-                animation: glitch 3s infinite linear alternate-reverse;
-            }
-
-        @keyframes glitch {
-            0% {
-                clip: rect(30px, 9999px, 10px, 0);
-            }
-
-            5% {
-                clip: rect(70px, 9999px, 90px, 0);
-            }
-
-            10% {
-                clip: rect(20px, 9999px, 60px, 0);
-            }
-
-            15% {
-                clip: rect(10px, 9999px, 80px, 0);
-            }
-
-            100% {
-                clip: rect(0, 9999px, 0, 0);
-            }
-        }
-
-        /* ===================================
-           ABOUT SECTION
-           =================================== */
-        .about-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-img-container {
-            position: relative;
-        }
-
-        .about-img {
-            width: 100%;
-            max-width: 350px;
-            border-radius: 10px;
-            filter: grayscale(100%);
-            transition: all 0.5s ease;
-            border: 1px solid #333;
-            position: relative;
-            z-index: 2;
-        }
-
-        .about-img-container:hover .about-img {
-            filter: grayscale(0%);
-            transform: scale(1.02);
-            border-color: var(--primary);
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
-        }
-
-        .about-img-bg {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            width: 100%;
-            max-width: 350px;
-            height: 100%;
-            border: 2px solid var(--secondary);
-            border-radius: 10px;
-            z-index: 1;
-            transition: transform 0.5s ease;
-        }
-
-        .about-img-container:hover .about-img-bg {
-            transform: translate(10px, 10px);
-        }
-
-        .about-text h3 {
-            font-family: var(--font-display);
-            color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-size: 1.8rem;
-        }
-
-        .about-text p {
-            margin-bottom: 1.5rem;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        /* ===================================
-           PARTNERSHIP SECTION
-           =================================== */
-        .partnership-card {
-            background: var(--bg-surface);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 3rem;
-            text-align: center;
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-
-            .partnership-card:hover {
-                transform: translateY(-10px);
-                border-color: var(--primary);
-            }
-
-            .partnership-card::after {
-                content: '';
-                position: absolute;
-                top: -50%;
-                left: -50%;
-                width: 200%;
-                height: 200%;
-                background: radial-gradient(circle, rgba(188, 19, 254, 0.1) 0%, transparent 70%);
-                animation: rotate 10s linear infinite;
-            }
-
-        @keyframes rotate {
-            from {
-                transform: rotate(0deg);
-            }
-
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        .partnership-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .partnership-card h3 {
-            font-family: var(--font-display);
-            color: #fff;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        /* ===================================
-           PROJECTS & VIDEO CARDS (Grid)
-           =================================== */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .card {
-            background: var(--bg-surface);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 15px;
-            padding: 2rem;
-            position: relative;
-            transition: all 0.4s ease;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-            .card::before {
-                content: '';
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 4px;
-                background: linear-gradient(90deg, var(--primary), var(--secondary));
-                transform: scaleX(0);
-                transform-origin: left;
-                transition: transform 0.4s ease;
-            }
-
-            .card:hover {
-                transform: translateY(-10px);
-                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
-                border-color: rgba(255, 255, 255, 0.2);
-            }
-
-                .card:hover::before {
-                    transform: scaleX(1);
-                }
-
-            .card h3 {
-                font-family: var(--font-display);
-                color: #fff;
-                margin-bottom: 1rem;
-                font-size: 1.4rem;
-            }
-
-            .card p {
-                color: var(--text-muted);
-                font-size: 0.95rem;
-                margin-bottom: 1.5rem;
-            }
-
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: auto;
-            margin-bottom: 1.5rem;
-        }
-
-        .tag {
-            background: rgba(0, 243, 255, 0.1);
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-
-        /* Specific Video Card Style */
-        .video-wrapper {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-            border: 1px solid #333;
-        }
-
-            .video-wrapper iframe {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                transition: opacity 0.3s;
-            }
-
-        /* ===================================
-           ILLUSTRATIONS (GALLERY)
-           =================================== */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .gallery-item {
-            position: relative;
-            border-radius: 15px;
-            overflow: hidden;
-            aspect-ratio: 3/4;
-            cursor: pointer;
-            group:;
-        }
-
-            .gallery-item img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-                display: block;
-            }
-
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-            opacity: 0;
-            display: flex;
-            align-items: flex-end;
-            padding: 2rem;
-            transition: opacity 0.4s ease;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-info h4 {
-            color: var(--primary);
-            font-family: var(--font-display);
-            transform: translateY(20px);
-            transition: transform 0.4s ease 0.1s;
-        }
-
-        .gallery-item:hover .gallery-info h4 {
-            transform: translateY(0);
-        }
-
-        /* ===================================
-           SKILLS
-           =================================== */
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 3rem;
-        }
-
-        .skill-group {
-            text-align: center;
-        }
-
-        .skill-icon {
-            font-size: 3rem;
-            color: var(--secondary);
-            margin-bottom: 1rem;
-            transition: text-shadow 0.3s;
-        }
-
-        .skill-group:hover .skill-icon {
-            text-shadow: 0 0 20px var(--secondary);
-            color: #fff;
-        }
-
-        .skill-list {
-            list-style: none;
-        }
-
-            .skill-list li {
-                margin-bottom: 0.8rem;
-                position: relative;
-                padding-left: 20px;
-                color: var(--text-muted);
-            }
-
-                .skill-list li::before {
-                    content: '►';
-                    position: absolute;
-                    left: 0;
-                    font-size: 0.7rem;
-                    color: var(--primary);
-                }
-
-        /* ===================================
-           CONTACT
-           =================================== */
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .social-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 2px solid var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-main);
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-            .social-btn:hover {
-                border-color: var(--primary);
-                color: var(--primary);
-                box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
-                transform: translateY(-5px);
-            }
-
-        /* ===================================
-           LIGHTBOX
-           =================================== */
-        #lightbox {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 2000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-            #lightbox.active {
-                display: flex;
-                opacity: 1;
-            }
-
-            #lightbox img {
-                max-width: 90%;
-                max-height: 90vh;
-                border-radius: 5px;
-                box-shadow: 0 0 50px rgba(0, 243, 255, 0.2);
-                transform: scale(0.9);
-                transition: transform 0.3s ease;
-            }
-
-            #lightbox.active img {
-                transform: scale(1);
-            }
-
-        #lightbox-close {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            color: #fff;
-            font-size: 2rem;
-            cursor: pointer; /* Override global cursor none for this */
-        }
-
-        /* ===================================
-           RESPONSIVE
-           =================================== */
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                padding: 1rem;
-            }
-
-            .nav-links {
-                gap: 1rem;
-                margin-top: 1rem;
-                font-size: 0.8rem;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .hero-title {
-                font-size: 2.5rem;
-            }
-
-            .about-wrapper {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .about-img-bg {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-
-            .about-img-container:hover .about-img-bg {
-                transform: translateX(-50%) translate(10px, 10px);
-            }
-
-            .about-img {
-                margin: 0 auto;
-            }
-            /* Disable custom cursor on touch devices */
-            .cursor-dot, .cursor-outline {
-                display: none;
-            }
-
-            * {
-                cursor: auto;
-            }
-        }
-    </style>
+    }
+    </script>
+    <script src="js/hero.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 <body>
+    <a class="evitement" href="#projets">Aller aux projets</a>
 
-    <!-- ANIMATED BACKGROUND -->
-    <canvas id="bg-canvas"></canvas>
-
-    <!-- CUSTOM CURSOR -->
-    <div class="cursor-dot" data-cursor-dot></div>
-    <div class="cursor-outline" data-cursor-outline></div>
-
-    <!-- LIGHTBOX -->
-    <div id="lightbox">
-        <i class="fas fa-times" id="lightbox-close"></i>
-        <img src="" alt="Full size illustration">
-    </div>
-
-    <header id="navbar">
-        <a href="#home" class="logo">Ruben <span>Changaut</span></a>
-        <ul class="nav-links">
-            <li><a href="#home" class="hover-trigger">Accueil</a></li>
-            <li><a href="#about" class="hover-trigger">À Propos</a></li>
-            <li><a href="#partnerships" class="hover-trigger">Partenariats</a></li>
-            <li><a href="#projects" class="hover-trigger">Projets</a></li>
-            <li><a href="#gameplay-videos" class="hover-trigger">Gameplay</a></li>
-            <li><a href="#illustrations" class="hover-trigger">Illustrations</a></li>
-            <li><a href="#skills" class="hover-trigger">Compétences</a></li>
-            <li><a href="#contact" class="hover-trigger">Contact</a></li>
-        </ul>
+    <header class="entete">
+        <a class="nom" href="#accueil">Ruben Changaut</a>
+        <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu" data-fermer="Fermer">Menu</button>
+        <nav class="menu" id="menu" aria-label="Menu principal">
+            <a href="#projets">Projets</a>
+            <a href="#profil">Profil</a>
+            <a href="#parcours">Parcours</a>
+            <a href="#illustrations">Illustrations</a>
+            <a href="#contact">Contact</a>
+            <a class="langue" href="en/" lang="en" hreflang="en">English</a>
+        </nav>
     </header>
 
     <main>
-        <!-- HERO SECTION -->
-        <section id="home">
-            <div class="hero-content">
-                <h1 class="hero-title reveal">
-                    <span class="gradient-text">Ruben Changaut</span>
-                </h1>
-                <div class="hero-subtitle reveal" id="typing-text"></div>
-                <a href="#projects" class="cta-button hover-trigger reveal">DÉCOUVRIR MES TRAVAUX</a>
-            </div>
-        </section>
-
-        <!-- ABOUT SECTION -->
-        <section id="about">
-            <div class="container">
-                <div class="section-title reveal" data-text="À PROPOS">À PROPOS</div>
-                <div class="about-wrapper">
-                    <div class="about-img-container reveal-left">
-                        <div class="about-img-bg"></div>
-                        <!-- Fallback image logic: if local fails, shows a stylized placeholder -->
-                        <img src="profile.jpg"
-                             alt="Ruben Changaut"
-                             class="about-img hover-trigger"
-                             onerror="this.src='https://picsum.photos/seed/ruben/400/400.jpg?grayscale'">
-                    </div>
-                    <div class="about-text reveal-right">
-                        <h3>Développeur de Jeux Vidéo, Web & Illustrateur</h3>
-                        <p>
-                            Bonjour ! Je suis Ruben Changaut, un développeur de jeux vidéo et web passionné par la création d'expériences interactives et immersives. Mon parcours, du Gabon au Sénégal en passant par la Tunisie, m'a offert une perspective riche et diverse que j'aime intégrer dans mes créations.
-                        </p>
-                        <p>
-                            Spécialisé dans l'écosystème Unity avec C#, je maîtrise également les technologies du web pour créer des sites vitrines performants. J'aime aussi utiliser des outils comme Blender et Krita pour donner vie à mes idées, de la modélisation 3D à la finalisation graphique.
-                        </p>
-                        <!-- MODIFICATION DE LA PHRASE ICI -->
-                        <p>
-                            Après avoir été en incubation chez GameHub Sénégal et en stage chez Kayfo Game Studio, je cherche constamment à repousser mes limites.
-                        </p>
+        <section class="accueil" id="accueil">
+            <div class="accueil-fixe">
+                <canvas id="scene" aria-hidden="true"></canvas>
+                <div class="accueil-texte">
+                    <div class="cadre">
+                        <h1>Ruben Changaut</h1>
+                        <div class="accueil-bas">
+                            <p>Développeur gameplay Unity et Unreal, à Dakar. Je crée des jeux nourris d'imaginaires africains.</p>
+                            <div class="boutons">
+                                <a class="bouton" href="#projets">Voir mes jeux</a>
+                                <a class="bouton second" href="#contact">Me contacter</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PARTNERSHIPS -->
-        <section id="partnerships">
-            <div class="container">
-                <div class="section-title reveal" data-text="PARTENARIATS">PARTENARIATS</div>
-                <div class="partnership-card reveal">
-                    <div class="partnership-content">
-                        <h3>Partenaire Fondateur - Gümba Yana</h3>
-                        <p style="color: #ccc; margin-bottom: 2rem;">
-                            En tant que partenaire fondateur du studio de jeux vidéo sénégalais <strong>Gümba Yana</strong>, je suis activement impliqué dans la croissance de la scène du jeu vidéo locale. Cette expérience unique me permet de contribuer à des projets ambitieux tout en partageant ma vision et mes compétences techniques.
-                        </p>
-                        <a href="https://gumbayana.com/" target="_blank" class="cta-button hover-trigger">VISITER LE SITE</a>
+        <article class="projet sankofa" id="projets">
+            <div class="cadre">
+                <div class="tete">
+                    <h2>SANKOFA</h2>
+                    <div class="pile">
+                        <p class="accroche">Horreur à la première personne dans une station de recherche, sous la glace d'une lune. L'eau monte dans les couloirs, les lumières lâchent, et l'équipage est mort. Pas entièrement.</p>
+                        <p class="fiche">Conception et développement. Unreal Engine 5.9, C++. Démo PC, 2026.</p>
+                    </div>
+                </div>
+                <a class="video" href="https://www.youtube.com/watch?v=9VthWMP6eL0" data-video="9VthWMP6eL0" data-titre="SANKOFA, vidéo de gameplay">
+                    <img src="images/sankofa-miroir.webp" width="1600" height="900" alt="Une silhouette armée apparaît dans un grand miroir ovale, face au Résonateur tenu par la joueuse">
+                    <span>Voir le gameplay</span>
+                </a>
+                <div class="captures">
+                    <button type="button" data-grand><img src="images/sankofa-couloir.webp" width="1600" height="900" loading="lazy" alt="Le sas inondé et la porte ronde en laiton de l'infirmerie"></button>
+                    <button type="button" data-grand><img src="images/sankofa-galerie.webp" width="1600" height="900" loading="lazy" alt="La galerie des miroirs, noyée dans une brume bleue"></button>
+                    <button type="button" data-grand><img src="images/sankofa-creatures.webp" width="1600" height="900" loading="lazy" alt="Des créatures d'argile approchent sur une passerelle"></button>
+                    <button type="button" data-grand><img src="images/sankofa-samba.webp" width="1600" height="900" loading="lazy" alt="Samba, casque de mineur sur la tête, tend la main à la joueuse dans le puits"></button>
+                </div>
+                <div class="pied">
+                    <div class="pile">
+                        <p>Vous êtes Adjoa. La démo traverse quatre lieux : le sas, l'infirmerie, la galerie des miroirs et le Puits. Pour vous défendre, le Résonateur, une arme de griot aux munitions rares.</p>
+                        <div class="boutons">
+                            <a class="bouton" href="https://rugaut.itch.io/sankofa" target="_blank" rel="noopener">La démo sur itch.io</a>
+                        </div>
+                    </div>
+                    <div class="technique">
+                        <h3>Sous le capot</h3>
+                        <ul>
+                            <li>La manette PS5 est lue directement en C++, sur un fil d'exécution à part, vibrations comprises.</li>
+                            <li>L'inventaire est un sac en wax : une grille où chaque objet a sa forme, et qui s'agrandit avec les morceaux de tissu trouvés.</li>
+                            <li>Des tests automatiques jouent les salles, prennent des captures et signalent ce qui casse.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
-        </section>
+        </article>
 
-        <!-- PROJECTS -->
-        <section id="projects">
-            <div class="container">
-                <div class="section-title reveal" data-text="PROJETS">PROJETS</div>
-                <div class="grid-container">
-                    <!-- PROJECT 1 -->
-                    <div class="card reveal hover-trigger">
+        <section class="projet kayfo" id="kayfo">
+            <div class="cadre">
+                <div class="intro pile">
+                    <h2>Chez Kayfo Games</h2>
+                    <p class="accroche">Deux jeux de glisse, sur lesquels je suis développeur principal.</p>
+                </div>
+                <div class="jeux">
+                    <article class="jeu pile">
                         <div>
-                            <h3>Prototype Sonatel</h3>
-                            <p>Développement d'un prototype de jeu et de ses mécaniques centrales dans le cadre d'un projet pour Sonatel. Ce projet m'a permis de me concentrer sur la création d'un gameplay innovant et responsive.</p>
+                            <a class="video" href="videos/jetski.mp4" data-fichier data-titre="Jet Ski Unlimited, vidéo de gameplay">
+                                <img src="images/jetski-saut.webp" width="1600" height="900" loading="lazy" alt="Un jet-ski saute au-dessus de l'eau turquoise, entre des îles rocheuses">
+                                <span>Voir le gameplay</span>
+                            </a>
+                            <div class="captures">
+                                <button type="button" data-grand><img src="images/jetski-neon.webp" width="1200" height="675" loading="lazy" alt="Saut de nuit dans une ville néon inondée"></button>
+                                <button type="button" data-grand><img src="images/jetski-figure.webp" width="1200" height="675" loading="lazy" alt="Le pilote lâche le jet-ski pour une figure en plein saut"></button>
+                            </div>
                         </div>
+                        <h3>Jet Ski Unlimited</h3>
+                        <p class="accroche">Des courses entre les bouées, des rampes, des figures, et une mer ouverte à explorer.</p>
+                        <p class="fiche">Développeur principal. Unity, C#. 2026.</p>
+                        <div class="technique">
+                            <h4>Sous le capot</h4>
+                            <ul>
+                                <li>La coque flotte sur quatre points : elle prend la vague, dérape et se redresse seule.</li>
+                                <li>Un rival adapte sa vitesse à la vôtre pour garder la course serrée.</li>
+                                <li>D'autres modes autour des circuits : sauver des nageurs parmi les requins, livrer des cadeaux, descendre une rivière enneigée sans fin.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="jeu pile">
                         <div>
-                            <div class="tech-tags">
-                                <span class="tag">Unity</span>
-                                <span class="tag">C#</span>
-                                <span class="tag">VS</span>
-                            </div>
-                            <div style="text-align: right;">
-                                <a href="[LIEN_VERS_LA_VIDEO]" style="color: var(--primary); font-size: 1.5rem;"><i class="fab fa-youtube"></i></a>
+                            <a class="video" href="https://www.youtube.com/watch?v=rX29lx6rL9s" data-video="rX29lx6rL9s" data-titre="Shore Story, bande-annonce">
+                                <img src="images/shore-couchant.webp" width="1600" height="900" loading="lazy" alt="Une surfeuse sur la vague au coucher du soleil, devant un volcan">
+                                <span>Voir la bande-annonce</span>
+                            </a>
+                            <div class="captures">
+                                <button type="button" data-grand><img src="images/shore-tube.webp" width="1200" height="675" loading="lazy" alt="Passage dans le tube, avec une barrière de récif devant"></button>
+                                <button type="button" data-grand><img src="images/shore-nuit.webp" width="1200" height="675" loading="lazy" alt="Surf de nuit, sous un ciel étoilé"></button>
                             </div>
                         </div>
-                    </div>
+                        <h3>Shore Story</h3>
+                        <p class="accroche">Du surf le long d'une île volcanique. On rame, on se lève, on enchaîne les figures, et on photographie les animaux croisés.</p>
+                        <p class="fiche">Développeur principal. Unity, C#. 2026.</p>
+                        <div class="technique">
+                            <h4>Sous le capot</h4>
+                            <ul>
+                                <li>Le temps passe avec la distance : jour, coucher de soleil, nuit, aube, et parfois une averse.</li>
+                                <li>La houle, le vent, la pluie et le chant des baleines sont des sons fabriqués par le code.</li>
+                                <li>Un carnet garde vos photos, vos records et le défi du jour.</li>
+                            </ul>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- GAMEPLAY VIDEOS -->
-        <section id="gameplay-videos">
-            <div class="container">
-                <div class="section-title reveal" data-text="GAMEPLAY">GAMEPLAY</div>
-                <div class="grid-container">
-                    <!-- Beat Wave -->
-                    <div class="card reveal hover-trigger">
-                        <h3>Beat Wave Game</h3>
-                        <div class="video-wrapper">
-                            <iframe src="https://player.vimeo.com/video/1119739866?h=4a1b1c1d2e&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-                        <p>Jeu de rythme mobile inspiré des jeux de style piano. 🎶</p>
-                    </div>
-
-                    <!-- Fusion Color -->
-                    <div class="card reveal hover-trigger">
-                        <h3>Fusion Color</h3>
-                        <div class="video-wrapper">
-                            <iframe src="https://player.vimeo.com/video/1132813447?h=9f8e7d6c5b&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-                        <p>Défi de puzzle coloré : fusionnez des bulles avant la fin du temps. 💥</p>
-                    </div>
-
-                    <!-- Bubble War -->
-                    <div class="card reveal hover-trigger">
-                        <h3>Bubble War</h3>
-                        <div class="video-wrapper">
-                            <iframe src="https://player.vimeo.com/video/1132814435?h=a1b2c3d4e5&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-                        <p>Contrôlez une catapulte pour empêcher l'eau de monter. 🌊</p>
-                    </div>
-
-                    <!-- Guide Du Mineur -->
-                    <div class="card reveal hover-trigger">
-                        <h3>Guide Du Mineur</h3>
-                        <div class="video-wrapper">
-                            <iframe src="https://player.vimeo.com/video/1132814852?h=c1d2e3f4g5&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-                        <p>Jeu éducatif rapide : associez chaque minerai à son utilisation. ⛏️</p>
-                    </div>
-
-                    <!-- Guerres Space Marine -->
-                    <div class="card reveal hover-trigger">
-                        <h3>Guerres Space Marine</h3>
-                        <div class="video-wrapper">
-                            <iframe src="https://player.vimeo.com/video/1132816747?h=d1e2f3g4h5&autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-                        <p>Shoot 'em up en 2,5D avec amélioration de vaisseau spatial. 🚀</p>
-                    </div>
-
-                    <!-- Splash League -->
-                    <div class="card reveal hover-trigger">
-                        <h3>Splash League</h3>
-                        <div class="video-wrapper">
-                            <iframe src="https://player.vimeo.com/video/1158731127?autoplay=0&loop=0&muted=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-                        </div>
-                        <p>Jeu d'action aquatique avec des mécaniques de splash uniques. 💦</p>
+        <article class="projet sella">
+            <div class="cadre duo">
+                <div>
+                    <a class="video" href="https://www.youtube.com/watch?v=3_hoSdA1xpI" data-video="3_hoSdA1xpI" data-titre="Sella : Le Chant des Trois Temps, vidéo">
+                        <img src="images/sella-hub.webp" width="1156" height="650" loading="lazy" alt="Bila devant le grand baobab de Sira Dugu, où repose la Kora des Trois Temps">
+                        <span>Voir la vidéo</span>
+                    </a>
+                    <div class="captures">
+                        <button type="button" data-grand><img src="images/sella-temple.webp" width="1200" height="675" loading="lazy" alt="Bila affronte une sentinelle dans le temple"></button>
+                        <button type="button" data-grand><img src="images/sella-gardien.webp" width="1200" height="675" loading="lazy" alt="Combat contre Yiri, le Gardien des Racines"></button>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- ILLUSTRATIONS -->
-        <section id="illustrations">
-            <div class="container">
-                <div class="section-title reveal" data-text="ART GALLERY">ILLUSTRATIONS</div>
-                <div class="gallery-grid">
-                    <!-- Art 1 -->
-                    <div class="gallery-item reveal hover-trigger" onclick="openLightbox('afro-samourai.jpg')">
-                        <img src="afro-samourai.jpg" alt="Afro Samouraï" onerror="this.src='https://picsum.photos/seed/afro/400/500.jpg'">
-                        <div class="gallery-overlay">
-                            <div class="gallery-info">
-                                <h4>Afro Samouraï</h4>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Art 2 -->
-                    <div class="gallery-item reveal hover-trigger" onclick="openLightbox('aniotos-leopard.jpg')">
-                        <img src="aniotos-leopard.jpg" alt="Aniotos Homme Léopard" onerror="this.src='https://picsum.photos/seed/leopard/400/500.jpg'">
-                        <div class="gallery-overlay">
-                            <div class="gallery-info">
-                                <h4>Aniotos Léopard</h4>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Art 3 -->
-                    <div class="gallery-item reveal hover-trigger" onclick="openLightbox('ifrite.jpg')">
-                        <img src="ifrite.jpg" alt="Ifrite" onerror="this.src='https://picsum.photos/seed/ifrite/400/500.jpg'">
-                        <div class="gallery-overlay">
-                            <div class="gallery-info">
-                                <h4>Ifrite</h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SKILLS -->
-        <section id="skills">
-            <div class="container">
-                <div class="section-title reveal" data-text="SKILLS">COMPÉTENCES</div>
-                <div class="skills-container">
-                    <div class="skill-group reveal">
-                        <i class="fas fa-code skill-icon"></i>
-                        <h3>Dev</h3>
-                        <ul class="skill-list">
-                            <li>Unity (C#)</li>
-                            <li>HTML / CSS / JS</li>
-                            <li>Visual Studio</li>
-                            <li>Git / GitHub</li>
+                <div class="pile">
+                    <h2>Sella <small>Le Chant des Trois Temps</small></h2>
+                    <p class="accroche">Une aventure-puzzle afro-futuriste où jouer de la kora fait passer les objets du passé au présent, puis à l'avenir.</p>
+                    <p class="fiche">Conception et développement. Unity, C#. Réalisé pendant une game jam en 2026.</p>
+                    <div class="technique">
+                        <h3>Sous le capot</h3>
+                        <ul>
+                            <li>Chaque objet peut exister en trois époques, avec ses propres visuels et collisions. Son état est gardé d'une salle à l'autre.</li>
+                            <li>Un hub, un premier temple à énigmes, un boss et trois cinématiques.</li>
                         </ul>
                     </div>
-                    <div class="skill-group reveal">
-                        <i class="fas fa-paint-brush skill-icon"></i>
-                        <h3>Art 2D/3D</h3>
-                        <ul class="skill-list">
-                            <li>Blender (3D)</li>
-                            <li>Krita (2D)</li>
-                            <li>Photoshop</li>
+                    <div class="boutons">
+                        <a class="bouton" href="https://rugaut.itch.io/sella-le-chant-des-trois-temps" target="_blank" rel="noopener">Jouer dans le navigateur</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="projet splash">
+            <div class="cadre duo">
+                <div>
+                    <a class="video" href="https://www.youtube.com/watch?v=OK74iXaVDm8" data-video="OK74iXaVDm8" data-titre="Splash League, bande-annonce">
+                        <img src="images/splash-match.webp" width="1600" height="900" loading="lazy" alt="Deux bateaux se disputent un ballon géant dans un stade nautique">
+                        <span>Voir la bande-annonce</span>
+                    </a>
+                    <div class="captures">
+                        <button type="button" data-grand><img src="images/splash-nuit.webp" width="1200" height="675" loading="lazy" alt="Match de nuit sous les palmiers"></button>
+                        <button type="button" data-grand><img src="images/splash-halloween.webp" width="1200" height="675" loading="lazy" alt="Stade aux couleurs d'Halloween"></button>
+                    </div>
+                </div>
+                <div class="pile">
+                    <h2>Splash League</h2>
+                    <p class="accroche">Du football en bateau, sans arbitre. On dribble et on marque avec la physique de son bateau.</p>
+                    <p class="fiche">Conception et développement. Unity, C#, Photon PUN. Multijoueur en ligne.</p>
+                    <div class="technique">
+                        <h3>Sous le capot</h3>
+                        <ul>
+                            <li>Bateaux et score synchronisés en ligne avec Photon, dans des salons privés ou en partie rapide.</li>
+                            <li>Un adversaire ordinateur à quatre niveaux, qui se replace derrière le ballon et sait surfer les vagues.</li>
+                            <li>Cinq capacités, dont la téléportation et le quadruple saut.</li>
                         </ul>
                     </div>
-                    <div class="skill-group reveal">
-                        <i class="fas fa-gamepad skill-icon"></i>
-                        <h3>Game Design</h3>
-                        <ul class="skill-list">
-                            <li>GDD</li>
-                            <li>Level Design</li>
-                            <li>Mécaniques</li>
+                    <div class="boutons">
+                        <a class="bouton" href="https://rugaut.itch.io/splash-league" target="_blank" rel="noopener">Jouer dans le navigateur</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="projet teranga">
+            <div class="cadre">
+                <div class="pied">
+                    <div class="pile">
+                        <h2>Teranga Skills</h2>
+                        <p class="accroche">Découvrir un métier en jouant. On crée son personnage, on choisit sa région du Sénégal, puis on aide un chef débordé à préparer son yassa.</p>
+                        <p class="fiche">Conception et développement. Unity, C#. Pour mobile, avec Gümba Yana, 2026.</p>
+                    </div>
+                    <div class="technique">
+                        <h3>Sous le capot</h3>
+                        <ul>
+                            <li>Un premier métier jouable, la cuisine : quatre étapes et douze mini-jeux sur les ingrédients, les outils et les bons gestes.</li>
+                            <li>Chaque erreur coûte des points. Une étape n'est validée qu'avec un sans-faute, ce qui donne envie de la rejouer.</li>
+                            <li>Le profil, l'expérience et les étapes débloquées sont sauvegardés sur le téléphone.</li>
                         </ul>
                     </div>
                 </div>
+                <div class="ecrans">
+                    <button type="button" data-grand><img src="images/teranga-accueil.webp" width="640" height="1385" loading="lazy" alt="Écran d'accueil de Teranga Skills, avec quatre personnages en tenue de métier"></button>
+                    <button type="button" data-grand><img src="images/teranga-carte.webp" width="640" height="1385" loading="lazy" alt="La carte des métiers, au pied du monument de la Renaissance africaine"></button>
+                    <button type="button" data-grand><img src="images/teranga-chef.webp" width="640" height="1385" loading="lazy" alt="Le chef accueille la joueuse au restaurant"></button>
+                    <button type="button" data-grand><img src="images/teranga-etapes.webp" width="640" height="1385" loading="lazy" alt="Les quatre étapes de la recette du yassa, dont une validée"></button>
+                    <button type="button" data-grand><img src="images/teranga-ingredients.webp" width="640" height="1385" loading="lazy" alt="Mini-jeu des ingrédients : les bons choix en vert, une erreur en rouge"></button>
+                </div>
+            </div>
+        </article>
+
+        <article class="projet race">
+            <div class="cadre duo">
+                <div>
+                    <a class="video" href="https://www.youtube.com/watch?v=37sV8QBWM1I" data-video="37sV8QBWM1I" data-titre="Race Enemy, bande-annonce">
+                        <img src="images/race-boss.webp" width="1600" height="891" loading="lazy" alt="La voiture blindée tire sur un boss géant, de nuit">
+                        <span>Voir la bande-annonce</span>
+                    </a>
+                    <div class="captures">
+                        <button type="button" data-grand><img src="images/race-ville.webp" width="1200" height="668" loading="lazy" alt="Course dans la ville en ruine, combo en cours"></button>
+                        <button type="button" data-grand><img src="images/race-garage.webp" width="1200" height="668" loading="lazy" alt="Un véhicule sort du garage au coucher du soleil"></button>
+                    </div>
+                </div>
+                <div class="pile">
+                    <h2>Race Enemy</h2>
+                    <p class="accroche">Une route en ruine, des zombies partout, et une voiture pour seule arme. Six niveaux dans deux mondes, avec un boss au bout de chacun.</p>
+                    <p class="fiche">Conception et développement. Unity, C#. Pour mobile et navigateur.</p>
+                    <div class="technique">
+                        <h3>Sous le capot</h3>
+                        <ul>
+                            <li>Le décor se génère en continu devant la voiture, et ses éléments sont recyclés pour rester léger.</li>
+                            <li>Cinq véhicules à améliorer, des pouvoirs à choisir en pleine partie et des missions quotidiennes.</li>
+                            <li>Jouable en français, anglais, espagnol et portugais.</li>
+                        </ul>
+                    </div>
+                    <div class="boutons">
+                        <a class="bouton" href="https://rugaut.itch.io/race-enemy" target="_blank" rel="noopener">Jouer dans le navigateur</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <section class="section">
+            <div class="cadre">
+                <h2>Autres jeux</h2>
+                <ul class="autres">
+                    <li><a href="https://rugaut.itch.io/warsspacemarine" target="_blank" rel="noopener"><strong>Wars Space Marine</strong><span class="desc">Shoot 'em up en 2,5D, avec un vaisseau à améliorer entre les vagues.</span><span class="lien">itch.io</span></a></li>
+                    <li><a href="https://rugaut.itch.io/beat-wave" target="_blank" rel="noopener"><strong>Beat Wave</strong><span class="desc">Jeu de rythme mobile, dans l'esprit des jeux de piano.</span><span class="lien">itch.io</span></a></li>
+                    <li><a href="https://rugaut.itch.io/buble-space" target="_blank" rel="noopener"><strong>Fusion Color</strong><span class="desc">Puzzle : fusionner les bulles de même couleur avant la fin du temps.</span><span class="lien">itch.io</span></a></li>
+                    <li><a href="https://rugaut.itch.io/bubble-war" target="_blank" rel="noopener"><strong>Bubble War</strong><span class="desc">Une catapulte, des bulles à éclater, et l'eau qui monte à chaque raté.</span><span class="lien">itch.io</span></a></li>
+                    <li><div><strong>Guide du Mineur</strong><span class="desc">Jeu éducatif : associer chaque minerai à son utilisation.</span></div></li>
+                </ul>
             </div>
         </section>
 
-        <!-- CONTACT -->
-        <section id="contact">
-            <div class="container" style="text-align: center;">
-                <div class="section-title reveal" data-text="CONTACT">CONTACT</div>
-                <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem;">
-                    Vous avez un projet ambitieux ou simplement envie de discuter Game Dev ou Web ? N'hésitez pas à me contacter !
-                </p>
-                <div class="social-links reveal">
-                    <a href="mailto:rubenchangaut@gmail.com" class="social-btn hover-trigger" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/ruben-changaut-a39a24338" class="social-btn hover-trigger" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="[LIEN_GITHUB]" class="social-btn hover-trigger" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://rugaut.itch.io" class="social-btn hover-trigger" title="Itch.io"><i class="fab fa-itch-io"></i></a>
+        <section class="profil" id="profil">
+            <div class="cadre">
+                <img class="portrait" src="images/ruben.webp" width="1023" height="1537" loading="lazy" alt="Portrait de Ruben Changaut">
+                <div class="pile">
+                    <h2>Du Gabon au Sénégal, en passant par la Tunisie</h2>
+                    <p>Je programme des mécaniques de jeu, et j'aime les suivre jusqu'au bout : le prototype, la sensation en main, l'intégration des assets, la version que les gens essaient.</p>
+                    <p>J'ai étudié l'informatique à Sfax, puis les arts graphiques et numériques à Dakar. Je dessine et je modélise aussi, ce qui m'aide à parler la même langue que les artistes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section parcours" id="parcours">
+            <div class="cadre">
+                <h2>Parcours</h2>
+                <div class="parcours-grille">
+                    <ul class="postes">
+                        <li><span class="date">2026</span><div><h3>Développeur principal Unity</h3><p>Kayfo Games, Dakar. Jet Ski Unlimited et Shore Story.</p></div></li>
+                        <li><span class="date">Juin à juillet 2026</span><div><h3>Enseignant en conception de jeux vidéo Unity</h3><p>SUP'IMAX, Dakar</p></div></li>
+                        <li><span class="date">Mars à avril 2026</span><div><h3>Stage de perfectionnement en développement</h3><p>Dobox Game Studio, France</p></div></li>
+                        <li><span class="date">2025</span><div><h3>Développeur principal Unity et partenaire fondateur</h3><p><a href="https://gumbayana.com/" target="_blank" rel="noopener">Gümba Yana</a>, Sénégal. Des mécaniques de gameplay à l'intégration des assets.</p></div></li>
+                        <li><span class="date">2025</span><div><h3>Concepteur de mécaniques de jeu</h3><p>Sonatel, Sénégal. Prototype et mécaniques centrales.</p></div></li>
+                        <li><span class="date">2024 à 2025</span><div><h3>Stage de perfectionnement</h3><p>Kayfo Game Studio, Dakar</p></div></li>
+                        <li><span class="date">2024 à 2025</span><div><h3>Programme d'incubation jeux vidéo</h3><p>GameHub Sénégal, Dakar</p></div></li>
+                    </ul>
+                    <dl class="outils">
+                        <dt>Moteurs</dt><dd>Unity, Unreal Engine</dd>
+                        <dt>Programmation</dt><dd>C#, C++, JavaScript, Python, C, HTML et CSS, Git</dd>
+                        <dt>3D et image</dt><dd>Blender, Cinéma 4D, Krita, suite Adobe</dd>
+                        <dt>Conception</dt><dd>Mécaniques, level design, documents de game design</dd>
+                        <dt>Langues</dt><dd>Français, anglais</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="illustrations">
+            <div class="cadre">
+                <h2>Illustrations</h2>
+                <div class="galerie">
+                    <figure><button type="button" data-grand><img src="images/afro-samourai.webp" width="1600" height="1131" loading="lazy" alt="Illustration : Afro Samouraï"></button><figcaption>Afro Samouraï</figcaption></figure>
+                    <figure><button type="button" data-grand><img src="images/aniotos-leopard.webp" width="1600" height="1131" loading="lazy" alt="Illustration : Aniotos, l'homme léopard"></button><figcaption>Aniotos, l'homme léopard</figcaption></figure>
+                    <figure><button type="button" data-grand><img src="images/ifrite.webp" width="1600" height="1131" loading="lazy" alt="Illustration : Ifrite"></button><figcaption>Ifrite</figcaption></figure>
                 </div>
             </div>
         </section>
     </main>
 
-    <script>
-        // ==========================================
-        // 1. TYPEWRITER EFFECT (HERO)
-        // ==========================================
-        const textToType = [
-            "Développeur de Jeux Vidéo",
-            "Développeur Web",
-            "Illustrateur Concept",
-            "Passionné de Tech"
-        ];
-        const typingElement = document.getElementById('typing-text');
-        let typeIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
+    <footer class="section contact" id="contact">
+        <div class="cadre">
+            <h2>Contact</h2>
+            <p>Un poste, un projet de jeu ou une collaboration ? Écrivez-moi.</p>
+            <a class="mail" href="mailto:rubenchangaut@gmail.com">rubenchangaut@gmail.com</a>
+            <div class="reseaux">
+                <a href="https://rugaut.itch.io" target="_blank" rel="noopener">itch.io</a>
+                <a href="https://github.com/RUGAUT" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/ruben-changaut-a39a24338" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.youtube.com/@muryonoafurika161" target="_blank" rel="noopener">YouTube</a>
+            </div>
+        </div>
+    </footer>
 
-        function typeWriter() {
-            const currentText = textToType[typeIndex];
-
-            if (isDeleting) {
-                typingElement.innerText = currentText.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.innerText = currentText.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 50 : 100;
-
-            if (!isDeleting && charIndex === currentText.length) {
-                typeSpeed = 2000; // Pause at end
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                typeIndex = (typeIndex + 1) % textToType.length;
-                typeSpeed = 500;
-            }
-
-            setTimeout(typeWriter, typeSpeed);
-        }
-
-        document.addEventListener('DOMContentLoaded', typeWriter);
-
-        // ==========================================
-        // 2. CUSTOM CURSOR
-        // ==========================================
-        const cursorDot = document.querySelector('[data-cursor-dot]');
-        const cursorOutline = document.querySelector('[data-cursor-outline]');
-        const hoverTriggers = document.querySelectorAll('.hover-trigger');
-
-        window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-
-            // Dot follows instantly
-            cursorDot.style.left = `${posX}px`;
-            cursorDot.style.top = `${posY}px`;
-
-            // Outline follows with lag (animation in CSS)
-            cursorOutline.animate({
-                left: `${posX}px`,
-                top: `${posY}px`
-            }, { duration: 500, fill: "forwards" });
-        });
-
-        // Add hover effect to interactive elements
-        hoverTriggers.forEach(trigger => {
-            trigger.addEventListener('mouseenter', () => {
-                cursorOutline.classList.add('hovered');
-            });
-            trigger.addEventListener('mouseleave', () => {
-                cursorOutline.classList.remove('hovered');
-            });
-        });
-
-        // ==========================================
-        // 3. SCROLL REVEAL ANIMATION
-        // ==========================================
-        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.15 });
-
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // Header background on scroll
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
-        });
-
-        // ==========================================
-        // 4. LIGHTBOX FOR IMAGES
-        // ==========================================
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = lightbox.querySelector('img');
-        const lightboxClose = document.getElementById('lightbox-close');
-
-        window.openLightbox = function (src) {
-            lightboxImg.src = src;
-            lightbox.classList.add('active');
-        }
-
-        lightboxClose.addEventListener('click', () => {
-            lightbox.classList.remove('active');
-        });
-
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) {
-                lightbox.classList.remove('active');
-            }
-        });
-
-        // ==========================================
-        // 5. PARTICLE NETWORK ANIMATION (CANVAS)
-        // ==========================================
-        const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d');
-
-        let width, height;
-        let particles = [];
-
-        // Configuration
-        const particleCount = 60; // Nombre de particules
-        const connectionDistance = 150;
-        const mouseDistance = 200;
-
-        // Mouse position for interaction
-        let mouse = { x: null, y: null };
-
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.x;
-            mouse.y = e.y;
-        });
-
-        window.addEventListener('resize', resizeCanvas);
-
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-            initParticles();
-        }
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.5; // Vitesse lente
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.size = Math.random() * 2 + 1;
-                this.color = '#00f3ff'; // Cyan
-            }
-
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-
-                // Bounce off edges
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
-
-                // Mouse interaction
-                let dx = mouse.x - this.x;
-                let dy = mouse.y - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < mouseDistance) {
-                    const forceDirectionX = dx / distance;
-                    const forceDirectionY = dy / distance;
-                    const force = (mouseDistance - distance) / mouseDistance;
-                    const directionX = forceDirectionX * force * 1.5;
-                    const directionY = forceDirectionY * force * 1.5;
-
-                    this.x -= directionX;
-                    this.y -= directionY;
-                }
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, width, height);
-
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-
-                // Draw connections
-                for (let j = i; j < particles.length; j++) {
-                    let dx = particles[i].x - particles[j].x;
-                    let dy = particles[i].y - particles[j].y;
-                    let distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < connectionDistance) {
-                        ctx.beginPath();
-                        let opacity = 1 - (distance / connectionDistance);
-                        ctx.strokeStyle = 'rgba(0, 243, 255,' + opacity * 0.2 + ')';
-                        ctx.lineWidth = 1;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-
-        // Initialize
-        resizeCanvas();
-        animateParticles();
-
-    </script>
+    <dialog id="visionneuse" aria-label="Image en grand">
+        <button type="button">Fermer</button>
+        <img src="data:," alt="">
+    </dialog>
 </body>
 </html>

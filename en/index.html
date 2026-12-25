@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ruben Changaut, Unity and Unreal gameplay developer</title>
+    <meta name="description" content="Portfolio of Ruben Changaut, Unity (C#) and Unreal (C++) gameplay developer in Dakar. SANKOFA, Jet Ski Unlimited, Shore Story, Sella, Splash League, Race Enemy.">
+    <meta name="theme-color" content="#0b0705">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ruben Changaut, Unity and Unreal gameplay developer">
+    <meta property="og:description" content="SANKOFA, Sella, Splash League, Race Enemy: my games, to watch and to play.">
+    <meta property="og:url" content="https://rugaut.github.io/portfolio-jeux/en/">
+    <meta property="og:image" content="https://rugaut.github.io/portfolio-jeux/images/partage.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="alternate" hreflang="fr" href="https://rugaut.github.io/portfolio-jeux/">
+    <link rel="alternate" hreflang="en" href="https://rugaut.github.io/portfolio-jeux/en/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+    <link rel="stylesheet" href="../css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script src="../js/hero.js" defer></script>
+    <script src="../js/main.js" defer></script>
+</head>
+<body>
+    <a class="evitement" href="#projets">Skip to projects</a>
+
+    <header class="entete">
+        <a class="nom" href="#accueil">Ruben Changaut</a>
+        <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu" data-fermer="Close">Menu</button>
+        <nav class="menu" id="menu" aria-label="Main menu">
+            <a href="#projets">Projects</a>
+            <a href="#profil">Profile</a>
+            <a href="#parcours">Experience</a>
+            <a href="#illustrations">Illustrations</a>
+            <a href="#contact">Contact</a>
+            <a class="langue" href="../" lang="fr" hreflang="fr">Français</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="accueil" id="accueil">
+            <div class="accueil-fixe">
+                <canvas id="scene" aria-hidden="true"></canvas>
+                <div class="accueil-texte">
+                    <div class="cadre">
+                        <h1>Ruben Changaut</h1>
+                        <div class="accueil-bas">
+                            <p>Unity and Unreal gameplay developer in Dakar. I make games rooted in African imaginations.</p>
+                            <div class="boutons">
+                                <a class="bouton" href="#projets">See my games</a>
+                                <a class="bouton second" href="#contact">Contact me</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <article class="projet sankofa" id="projets">
+            <div class="cadre">
+                <div class="tete">
+                    <h2>SANKOFA</h2>
+                    <div class="pile">
+                        <p class="accroche">First-person horror in a research station beneath the ice of a moon. Water fills the corridors, the lights are failing, and the crew is dead. Not entirely.</p>
+                        <p class="fiche">Design and development. Unreal Engine 5.9, C++. PC demo, 2026.</p>
+                    </div>
+                </div>
+                <a class="video" href="https://www.youtube.com/watch?v=9VthWMP6eL0" data-video="9VthWMP6eL0" data-titre="SANKOFA, gameplay video">
+                    <img src="../images/sankofa-miroir.webp" width="1600" height="900" alt="An armed silhouette appears in a tall oval mirror, facing the Resonator held by the player">
+                    <span>Watch gameplay</span>
+                </a>
+                <div class="captures">
+                    <button type="button" data-grand><img src="../images/sankofa-couloir.webp" width="1600" height="900" loading="lazy" alt="The flooded airlock and the round brass door to the infirmary"></button>
+                    <button type="button" data-grand><img src="../images/sankofa-galerie.webp" width="1600" height="900" loading="lazy" alt="The mirror gallery, lost in blue haze"></button>
+                    <button type="button" data-grand><img src="../images/sankofa-creatures.webp" width="1600" height="900" loading="lazy" alt="Clay creatures closing in along a walkway"></button>
+                    <button type="button" data-grand><img src="../images/sankofa-samba.webp" width="1600" height="900" loading="lazy" alt="Samba, wearing a miner's helmet, reaches out to the player in the Shaft"></button>
+                </div>
+                <div class="pied">
+                    <div class="pile">
+                        <p>You are Adjoa. The demo takes you through four areas: the airlock, the infirmary, the mirror gallery and the Shaft. Your only defence is the Resonator, a griot's weapon with scarce ammo.</p>
+                        <div class="boutons">
+                            <a class="bouton" href="https://rugaut.itch.io/sankofa" target="_blank" rel="noopener">Demo on itch.io</a>
+                        </div>
+                    </div>
+                    <div class="technique">
+                        <h3>Under the hood</h3>
+                        <ul>
+                            <li>The PS5 controller is read directly in C++ on its own thread, rumble included.</li>
+                            <li>The inventory is a wax-print bag: a grid where every item has its own shape, and which grows with each piece of cloth you find.</li>
+                            <li>Automated tests play through the rooms, take screenshots and report what breaks.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <section class="projet kayfo" id="kayfo">
+            <div class="cadre">
+                <div class="intro pile">
+                    <h2>At Kayfo Games</h2>
+                    <p class="accroche">Two water sports games, on which I am lead developer.</p>
+                </div>
+                <div class="jeux">
+                    <article class="jeu pile">
+                        <div>
+                            <a class="video" href="../videos/jetski.mp4" data-fichier data-titre="Jet Ski Unlimited, gameplay video">
+                                <img src="../images/jetski-saut.webp" width="1600" height="900" loading="lazy" alt="A jet ski leaps over turquoise water between rocky islands">
+                                <span>Watch gameplay</span>
+                            </a>
+                            <div class="captures">
+                                <button type="button" data-grand><img src="../images/jetski-neon.webp" width="1200" height="675" loading="lazy" alt="A night jump in a flooded neon city"></button>
+                                <button type="button" data-grand><img src="../images/jetski-figure.webp" width="1200" height="675" loading="lazy" alt="The rider lets go of the jet ski for a mid-air trick"></button>
+                            </div>
+                        </div>
+                        <h3>Jet Ski Unlimited</h3>
+                        <p class="accroche">Buoy races, ramps, tricks, and an open sea to explore.</p>
+                        <p class="fiche">Lead developer. Unity, C#. 2026.</p>
+                        <div class="technique">
+                            <h4>Under the hood</h4>
+                            <ul>
+                                <li>The hull floats on four points: it rides the waves, drifts, and rights itself.</li>
+                                <li>A rival matches its speed to yours to keep the race close.</li>
+                                <li>More modes beyond the circuits: rescue swimmers among sharks, deliver presents, or ride an endless snowy river.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="jeu pile">
+                        <div>
+                            <a class="video" href="https://www.youtube.com/watch?v=rX29lx6rL9s" data-video="rX29lx6rL9s" data-titre="Shore Story, trailer">
+                                <img src="../images/shore-couchant.webp" width="1600" height="900" loading="lazy" alt="A surfer on a wave at sunset, in front of a volcano">
+                                <span>Watch the trailer</span>
+                            </a>
+                            <div class="captures">
+                                <button type="button" data-grand><img src="../images/shore-tube.webp" width="1200" height="675" loading="lazy" alt="Riding the barrel, with a reef wall ahead"></button>
+                                <button type="button" data-grand><img src="../images/shore-nuit.webp" width="1200" height="675" loading="lazy" alt="Night surfing under a starry sky"></button>
+                            </div>
+                        </div>
+                        <h3>Shore Story</h3>
+                        <p class="accroche">Surfing along a volcanic island. Paddle out, stand up, chain tricks, and photograph the animals you meet.</p>
+                        <p class="fiche">Lead developer. Unity, C#. 2026.</p>
+                        <div class="technique">
+                            <h4>Under the hood</h4>
+                            <ul>
+                                <li>Time passes with distance: day, sunset, night, dawn, and the occasional shower.</li>
+                                <li>The swell, the wind, the rain and the whale song are all sounds generated by code.</li>
+                                <li>A notebook keeps your photos, your records and the daily challenge.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <article class="projet sella">
+            <div class="cadre duo">
+                <div>
+                    <a class="video" href="https://www.youtube.com/watch?v=3_hoSdA1xpI" data-video="3_hoSdA1xpI" data-titre="Sella: Le Chant des Trois Temps, video">
+                        <img src="../images/sella-hub.webp" width="1156" height="650" loading="lazy" alt="Bila before the great baobab of Sira Dugu, where the Kora of the Three Times rests">
+                        <span>Watch the video</span>
+                    </a>
+                    <div class="captures">
+                        <button type="button" data-grand><img src="../images/sella-temple.webp" width="1200" height="675" loading="lazy" alt="Bila faces a sentinel in the temple"></button>
+                        <button type="button" data-grand><img src="../images/sella-gardien.webp" width="1200" height="675" loading="lazy" alt="Fighting Yiri, the Guardian of the Roots"></button>
+                    </div>
+                </div>
+                <div class="pile">
+                    <h2>Sella <small lang="fr">Le Chant des Trois Temps</small></h2>
+                    <p class="accroche">An Afrofuturist puzzle adventure where playing the kora shifts objects between past, present and future.</p>
+                    <p class="fiche">Design and development. Unity, C#. Made during a game jam in 2026.</p>
+                    <div class="technique">
+                        <h3>Under the hood</h3>
+                        <ul>
+                            <li>An object can exist in three eras, each with its own visuals and collisions. Its state carries over from room to room.</li>
+                            <li>A hub, a first puzzle temple, a boss and three cutscenes.</li>
+                        </ul>
+                    </div>
+                    <div class="boutons">
+                        <a class="bouton" href="https://rugaut.itch.io/sella-le-chant-des-trois-temps" target="_blank" rel="noopener">Play in your browser</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="projet splash">
+            <div class="cadre duo">
+                <div>
+                    <a class="video" href="https://www.youtube.com/watch?v=OK74iXaVDm8" data-video="OK74iXaVDm8" data-titre="Splash League, trailer">
+                        <img src="../images/splash-match.webp" width="1600" height="900" loading="lazy" alt="Two boats fight over a giant ball in a water stadium">
+                        <span>Watch the trailer</span>
+                    </a>
+                    <div class="captures">
+                        <button type="button" data-grand><img src="../images/splash-nuit.webp" width="1200" height="675" loading="lazy" alt="Night match under the palm trees"></button>
+                        <button type="button" data-grand><img src="../images/splash-halloween.webp" width="1200" height="675" loading="lazy" alt="The stadium dressed up for Halloween"></button>
+                    </div>
+                </div>
+                <div class="pile">
+                    <h2>Splash League</h2>
+                    <p class="accroche">Football in boats, with no referee. Dribble and score using your boat's physics.</p>
+                    <p class="fiche">Design and development. Unity, C#, Photon PUN. Online multiplayer.</p>
+                    <div class="technique">
+                        <h3>Under the hood</h3>
+                        <ul>
+                            <li>Boats and score synced online with Photon, in private rooms or quick matches.</li>
+                            <li>A computer opponent with four difficulty levels, which gets back behind the ball and knows how to surf the waves.</li>
+                            <li>Five abilities, including teleportation and a quadruple jump.</li>
+                        </ul>
+                    </div>
+                    <div class="boutons">
+                        <a class="bouton" href="https://rugaut.itch.io/splash-league" target="_blank" rel="noopener">Play in your browser</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="projet teranga">
+            <div class="cadre">
+                <div class="pied">
+                    <div class="pile">
+                        <h2>Teranga Skills</h2>
+                        <p class="accroche">Discover a trade by playing it. Create your character, pick your region of Senegal, then help an overworked chef cook his yassa.</p>
+                        <p class="fiche">Design and development. Unity, C#. For mobile, with Gümba Yana, 2026.</p>
+                    </div>
+                    <div class="technique">
+                        <h3>Under the hood</h3>
+                        <ul>
+                            <li>A first playable trade, cooking: four steps and twelve mini-games about ingredients, tools and the right techniques.</li>
+                            <li>Every mistake costs points. A step only counts as complete with a perfect score, which makes you want to replay it.</li>
+                            <li>Profile, experience and unlocked steps are saved on the phone.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="ecrans">
+                    <button type="button" data-grand><img src="../images/teranga-accueil.webp" width="640" height="1385" loading="lazy" alt="Teranga Skills title screen, with four characters in work clothes"></button>
+                    <button type="button" data-grand><img src="../images/teranga-carte.webp" width="640" height="1385" loading="lazy" alt="The map of trades, at the foot of the African Renaissance Monument"></button>
+                    <button type="button" data-grand><img src="../images/teranga-chef.webp" width="640" height="1385" loading="lazy" alt="The chef welcomes the player to the restaurant"></button>
+                    <button type="button" data-grand><img src="../images/teranga-etapes.webp" width="640" height="1385" loading="lazy" alt="The four steps of the yassa recipe, one of them complete"></button>
+                    <button type="button" data-grand><img src="../images/teranga-ingredients.webp" width="640" height="1385" loading="lazy" alt="Ingredients mini-game: right choices in green, a mistake in red"></button>
+                </div>
+            </div>
+        </article>
+
+        <article class="projet race">
+            <div class="cadre duo">
+                <div>
+                    <a class="video" href="https://www.youtube.com/watch?v=37sV8QBWM1I" data-video="37sV8QBWM1I" data-titre="Race Enemy, trailer">
+                        <img src="../images/race-boss.webp" width="1600" height="891" loading="lazy" alt="The armoured car fires at a giant boss, at night">
+                        <span>Watch the trailer</span>
+                    </a>
+                    <div class="captures">
+                        <button type="button" data-grand><img src="../images/race-ville.webp" width="1200" height="668" loading="lazy" alt="Racing through the ruined city, combo running"></button>
+                        <button type="button" data-grand><img src="../images/race-garage.webp" width="1200" height="668" loading="lazy" alt="A vehicle leaves the garage at sunset"></button>
+                    </div>
+                </div>
+                <div class="pile">
+                    <h2>Race Enemy</h2>
+                    <p class="accroche">A ruined road, zombies everywhere, and a car as your only weapon. Six levels across two worlds, with a boss at the end of each world.</p>
+                    <p class="fiche">Design and development. Unity, C#. For mobile and browser.</p>
+                    <div class="technique">
+                        <h3>Under the hood</h3>
+                        <ul>
+                            <li>Scenery is generated continuously ahead of the car, and its pieces are recycled to stay lightweight.</li>
+                            <li>Five vehicles to upgrade, powers to pick mid-run, and daily missions.</li>
+                            <li>Playable in French, English, Spanish and Portuguese.</li>
+                        </ul>
+                    </div>
+                    <div class="boutons">
+                        <a class="bouton" href="https://rugaut.itch.io/race-enemy" target="_blank" rel="noopener">Play in your browser</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <section class="section">
+            <div class="cadre">
+                <h2>Other games</h2>
+                <ul class="autres">
+                    <li><a href="https://rugaut.itch.io/warsspacemarine" target="_blank" rel="noopener"><strong>Wars Space Marine</strong><span class="desc">A 2.5D shoot 'em up with a ship to upgrade between waves.</span><span class="lien">itch.io</span></a></li>
+                    <li><a href="https://rugaut.itch.io/beat-wave" target="_blank" rel="noopener"><strong>Beat Wave</strong><span class="desc">A mobile rhythm game in the spirit of piano games.</span><span class="lien">itch.io</span></a></li>
+                    <li><a href="https://rugaut.itch.io/buble-space" target="_blank" rel="noopener"><strong>Fusion Color</strong><span class="desc">A puzzle game: merge bubbles of the same colour before time runs out.</span><span class="lien">itch.io</span></a></li>
+                    <li><a href="https://rugaut.itch.io/bubble-war" target="_blank" rel="noopener"><strong>Bubble War</strong><span class="desc">A catapult, bubbles to pop, and water that rises with every miss.</span><span class="lien">itch.io</span></a></li>
+                    <li><div><strong>Guide du Mineur</strong><span class="desc">An educational game: match each mineral to its use.</span></div></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="profil" id="profil">
+            <div class="cadre">
+                <img class="portrait" src="../images/ruben.webp" width="1023" height="1537" loading="lazy" alt="Portrait of Ruben Changaut">
+                <div class="pile">
+                    <h2>From Gabon to Senegal, by way of Tunisia</h2>
+                    <p>I program game mechanics, and I like to see them all the way through: the prototype, the feel, the asset integration, the version people actually play.</p>
+                    <p>I studied computer science in Sfax, then graphic and digital arts in Dakar. I also draw and model, which helps me speak the same language as artists.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section parcours" id="parcours">
+            <div class="cadre">
+                <h2>Experience</h2>
+                <div class="parcours-grille">
+                    <ul class="postes">
+                        <li><span class="date">2026</span><div><h3>Lead Unity developer</h3><p>Kayfo Games, Dakar. Jet Ski Unlimited and Shore Story.</p></div></li>
+                        <li><span class="date">June to July 2026</span><div><h3>Unity game design teacher</h3><p>SUP'IMAX, Dakar</p></div></li>
+                        <li><span class="date">March to April 2026</span><div><h3>Game development internship</h3><p>Dobox Game Studio, France</p></div></li>
+                        <li><span class="date">2025</span><div><h3>Lead Unity developer and founding partner</h3><p><a href="https://gumbayana.com/" target="_blank" rel="noopener">Gümba Yana</a>, Senegal. From gameplay mechanics to asset integration.</p></div></li>
+                        <li><span class="date">2025</span><div><h3>Game mechanics designer</h3><p>Sonatel, Senegal. Prototype and core mechanics.</p></div></li>
+                        <li><span class="date">2024 to 2025</span><div><h3>Game development internship</h3><p>Kayfo Game Studio, Dakar</p></div></li>
+                        <li><span class="date">2024 to 2025</span><div><h3>Video game incubation programme</h3><p>GameHub Sénégal, Dakar</p></div></li>
+                    </ul>
+                    <dl class="outils">
+                        <dt>Engines</dt><dd>Unity, Unreal Engine</dd>
+                        <dt>Programming</dt><dd>C#, C++, JavaScript, Python, C, HTML and CSS, Git</dd>
+                        <dt>3D and image</dt><dd>Blender, Cinema 4D, Krita, Adobe suite</dd>
+                        <dt>Design</dt><dd>Mechanics, level design, game design documents</dd>
+                        <dt>Languages</dt><dd>French, English</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="illustrations">
+            <div class="cadre">
+                <h2>Illustrations</h2>
+                <div class="galerie">
+                    <figure><button type="button" data-grand><img src="../images/afro-samourai.webp" width="1600" height="1131" loading="lazy" alt="Illustration: Afro Samurai"></button><figcaption>Afro Samurai</figcaption></figure>
+                    <figure><button type="button" data-grand><img src="../images/aniotos-leopard.webp" width="1600" height="1131" loading="lazy" alt="Illustration: Aniotos, the leopard man"></button><figcaption>Aniotos, the leopard man</figcaption></figure>
+                    <figure><button type="button" data-grand><img src="../images/ifrite.webp" width="1600" height="1131" loading="lazy" alt="Illustration: Ifrite"></button><figcaption>Ifrite</figcaption></figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="section contact" id="contact">
+        <div class="cadre">
+            <h2>Contact</h2>
+            <p>A job, a game project or a collaboration? Write to me.</p>
+            <a class="mail" href="mailto:rubenchangaut@gmail.com">rubenchangaut@gmail.com</a>
+            <div class="reseaux">
+                <a href="https://rugaut.itch.io" target="_blank" rel="noopener">itch.io</a>
+                <a href="https://github.com/RUGAUT" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/ruben-changaut-a39a24338" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://www.youtube.com/@muryonoafurika161" target="_blank" rel="noopener">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <dialog id="visionneuse" aria-label="Enlarged image">
+        <button type="button">Close</button>
+        <img src="data:," alt="">
+    </dialog>
+</body>
+</html>
