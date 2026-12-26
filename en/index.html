@@ -104,6 +104,58 @@
                         </ul>
                     </div>
                 </div>
+                <div class="code">
+                    <h3>In the code</h3>
+                    <p>Three excerpts from the demo's C++, slightly shortened. Names are in French, as in the project; comments are translated here.</p>
+                    <details>
+                        <summary>Making the PS5 controller work</summary>
+                        <p>On Windows, Unreal handles Xbox controllers (XInput) out of the box, but not the PS5 one. A separate thread reads the PS5 controller, over cable or Bluetooth. Every frame, the game compares with the previous state and only reports what changed, under Xbox key names: the game's controls work without any change.</p>
+<pre tabindex="0"><code>for (uint32 B = 0; B &lt; Nombre; ++B)
+{
+    const bool bAvant = (Donne.Boutons &gt;&gt; B) &amp; 1u, bMaintenant = (E.Boutons &gt;&gt; B) &amp; 1u;
+    const FGamepadKeyNames::Type&amp; Nom = NomDe(B);
+    if (bAvant == bMaintenant || Nom.IsNone())
+    {
+        continue;
+    }
+    <i>// Touchpad and Create share a key: release it only when both are released</i>
+    const uint32 Jumeau = B == Creer ? Pave : B == Pave ? Creer : Nombre;
+    if (Jumeau != Nombre &amp;&amp; ((bMaintenant ? Donne.Boutons : E.Boutons) &gt;&gt; Jumeau &amp; 1u))
+    {
+        continue;
+    }
+    if (bMaintenant) { App.OnControllerButtonPressed(Nom, Qui, Quoi, false); }
+    else { App.OnControllerButtonReleased(Nom, Qui, Quoi, false); }
+}</code></pre>
+                    </details>
+                    <details>
+                        <summary>Sorting the bag without losing an item</summary>
+                        <p>In the bag's grid, every item has its own shape. Sorting packs everything into a copy, largest pieces first. If a single item does not fit, the copy is dropped and the real bag has not moved.</p>
+<pre tabindex="0"><code>FSac Neuf = *this;
+Neuf.Objets.Reset();
+for (const FObjetSac&amp; O : Rang)
+{
+    if (Neuf.Ranger(O.Type, O.Nombre) &gt; 0)
+    {
+        return false;
+    }
+}
+Objets = MoveTemp(Neuf.Objets);
+return true;</code></pre>
+                    </details>
+                    <details>
+                        <summary>An automatic player that runs tests</summary>
+                        <p>The test presses the same keys as a player, checks the result and takes a screenshot. This code is left out of the final build.</p>
+<pre tabindex="0"><code><i>// The I key opens the bag</i>
+P-&gt;Add({ 1.5f, []() { Touche(EKeys::I, true); } });
+P-&gt;Add({ 0.1f, []() {
+    Touche(EKeys::I, false);
+    Verifier(TEXT("I opens the bag"), Sac()-&gt;EstOuvert(), 0.f);
+    Verifier(TEXT("the player stops walking"), M()-&gt;IsMoveInputIgnored(), 0.f);
+} });
+P-&gt;Add({ 0.6f, []() { Photo(TEXT("01_sac_ouvert")); } });</code></pre>
+                    </details>
+                </div>
             </div>
         </article>
 

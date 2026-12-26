@@ -117,6 +117,19 @@ p { text-wrap: pretty; max-width: 62ch; }
 .sankofa .tete { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 4rem; align-items: end; margin-bottom: 2.5rem; }
 .sankofa h2 { font-size: clamp(3rem, 9vw, 8rem); font-stretch: 125%; }
 .sankofa .pied { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem 4rem; margin-top: 3rem; }
+/* Extraits de code de SANKOFA, repliés au départ */
+.code { margin-top: 3rem; }
+.code h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.code details { border-top: 1px solid color-mix(in srgb, var(--texte) 28%, transparent); }
+.code > p { margin-bottom: 1.4rem; }
+.code details:last-child { border-bottom: 1px solid color-mix(in srgb, var(--texte) 28%, transparent); }
+.code summary { padding-block: 1rem; font-weight: 700; font-size: 1.1rem; cursor: pointer; }
+.code summary:hover, .code details[open] summary { color: var(--fort); }
+.code details p { max-width: 68ch; margin-bottom: 1.2rem; }
+.code pre { margin: 0 0 1.6rem; padding: 1.1rem 1.3rem; overflow-x: auto; border-radius: 6px; background: #1a120c; font: .88rem/1.6 Consolas, "Cascadia Mono", Menlo, monospace; tab-size: 4; }
+.code pre code { font: inherit; }
+.code pre i { font-style: normal; color: var(--os-doux); opacity: .85; }
+
 .pile > * + * { margin-top: 1.4rem; }
 
 .duo { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 4vw, 4.5rem); align-items: start; }

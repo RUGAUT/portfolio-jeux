@@ -104,6 +104,58 @@
                         </ul>
                     </div>
                 </div>
+                <div class="code">
+                    <h3>Dans le code</h3>
+                    <p>Trois extraits du C++ de la démo, légèrement abrégés.</p>
+                    <details>
+                        <summary>Faire reconnaître la manette PS5</summary>
+                        <p>Sous Windows, Unreal gère d'origine les manettes Xbox (XInput), pas la manette PS5. Un fil à part lit la manette PS5, par câble ou en Bluetooth. À chaque image, le jeu compare avec l'état précédent et n'annonce que ce qui a changé, sous les noms de touches d'une manette Xbox : les commandes du jeu marchent sans rien modifier.</p>
+<pre tabindex="0"><code>for (uint32 B = 0; B &lt; Nombre; ++B)
+{
+    const bool bAvant = (Donne.Boutons &gt;&gt; B) &amp; 1u, bMaintenant = (E.Boutons &gt;&gt; B) &amp; 1u;
+    const FGamepadKeyNames::Type&amp; Nom = NomDe(B);
+    if (bAvant == bMaintenant || Nom.IsNone())
+    {
+        continue;
+    }
+    <i>// Le pave et Creer partagent une touche : on ne la lache que quand les deux sont lachees</i>
+    const uint32 Jumeau = B == Creer ? Pave : B == Pave ? Creer : Nombre;
+    if (Jumeau != Nombre &amp;&amp; ((bMaintenant ? Donne.Boutons : E.Boutons) &gt;&gt; Jumeau &amp; 1u))
+    {
+        continue;
+    }
+    if (bMaintenant) { App.OnControllerButtonPressed(Nom, Qui, Quoi, false); }
+    else { App.OnControllerButtonReleased(Nom, Qui, Quoi, false); }
+}</code></pre>
+                    </details>
+                    <details>
+                        <summary>Trier le sac sans perdre un objet</summary>
+                        <p>Dans la grille du sac, chaque objet a sa forme. Le tri range tout dans une copie, les grandes pièces d'abord. Si un seul objet ne trouve pas sa place, la copie est abandonnée et le vrai sac n'a pas bougé.</p>
+<pre tabindex="0"><code>FSac Neuf = *this;
+Neuf.Objets.Reset();
+for (const FObjetSac&amp; O : Rang)
+{
+    if (Neuf.Ranger(O.Type, O.Nombre) &gt; 0)
+    {
+        return false;
+    }
+}
+Objets = MoveTemp(Neuf.Objets);
+return true;</code></pre>
+                    </details>
+                    <details>
+                        <summary>Un joueur automatique qui teste</summary>
+                        <p>Le test appuie sur les mêmes touches qu'un joueur, vérifie le résultat et prend une capture. Ce code est absent de la version finale.</p>
+<pre tabindex="0"><code><i>// La touche I ouvre le sac</i>
+P-&gt;Add({ 1.5f, []() { Touche(EKeys::I, true); } });
+P-&gt;Add({ 0.1f, []() {
+    Touche(EKeys::I, false);
+    Verifier(TEXT("I ouvre le sac"), Sac()-&gt;EstOuvert(), 0.f);
+    Verifier(TEXT("le joueur ne marche plus"), M()-&gt;IsMoveInputIgnored(), 0.f);
+} });
+P-&gt;Add({ 0.6f, []() { Photo(TEXT("01_sac_ouvert")); } });</code></pre>
+                    </details>
+                </div>
             </div>
         </article>
 
