@@ -171,7 +171,7 @@ p { text-wrap: pretty; max-width: 62ch; }
 
 /* ---------- Illustrations ---------- */
 
-.galerie { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.galerie { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
 .galerie img { width: 100%; aspect-ratio: 3508 / 2480; object-fit: cover; transition: transform .5s; }
 .galerie figcaption { margin-top: .6rem; color: var(--os-doux); }
 
